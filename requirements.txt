@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-multipart
+numpy<3
+opencv-python-headless
+rasterio
+pyproj
+shapely
+scikit-learn
+reportlab
+httpx
