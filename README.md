@@ -192,8 +192,7 @@ geocruxai/
 │  └─ fonts/                   # bundled Inter font + license
 ├─ web/phase5/                 # viewer, dashboard, hotspot, reports, validate
 ├─ checks/                     # offline verification scripts
-├─ data/                       # raw / processed / results / jobs (generated)
-└─ PHASE5.md … PHASE10.md      # per-phase install and usage guides
+└─ data/                       # raw / processed / results / jobs (generated)
 ```
 
 ## Verification
@@ -213,8 +212,7 @@ reference it writes, so saved runs are left unchanged.
 
 ## Project phases
 
-GeoNex was built and delivered in reviewable phases. Each guide documents its install steps and
-behaviour; they are kept in the repository for reference.
+GeoNex was built and delivered in reviewable phases.
 
 | Phase | Focus |
 | --- | --- |
