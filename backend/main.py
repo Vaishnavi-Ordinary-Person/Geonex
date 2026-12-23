@@ -13,7 +13,7 @@ from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 from urllib.request import Request as URLRequest, urlopen
 from uuid import uuid4
 
@@ -67,9 +67,14 @@ app = FastAPI(
     version="9.0",
     description="Local Sentinel-2 change detection. One worker per project.",
 )
-app.add_middleware(
-    TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
-)
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get(
+        "GEONEX_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver"
+    ).split(",")
+    if host.strip()
+]
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS)
 LOG = logging.getLogger("uvicorn.error")
 BASE = "https://earth-search.aws.element84.com/v1"
 PROCESSED = ROOT / "data" / "processed"
@@ -101,7 +106,7 @@ FILES.update({key.lower(): key + ".tif" for key in ("NDVI", "NDWI", "MNDWI", "ND
 async def local_only(request: Request, call_next):
     if request.method == "POST":
         origin = request.headers.get("origin")
-        if origin and origin.rstrip("/") != str(request.base_url).rstrip("/"):
+        if origin and urlparse(origin).hostname != request.url.hostname:
             return JSONResponse({"detail": "Please use the GeoNex server tab."}, 403)
         if int(request.headers.get("content-length", "0")) > 2_000_000:
             return JSONResponse(
@@ -700,4 +705,8 @@ reference_validation.install(
 
 app.mount("/", StaticFiles(directory=WEB, html=True), name="viewer")
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8765)
+    uvicorn.run(
+        app,
+        host=os.environ.get("GEONEX_HOST", "127.0.0.1"),
+        port=int(os.environ.get("GEONEX_PORT") or os.environ.get("PORT") or "8765"),
+    )

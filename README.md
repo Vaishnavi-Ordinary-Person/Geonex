@@ -21,6 +21,7 @@ keys, no cloud account and no data leaves the box.
 - [Screens](#screens)
 - [Technology](#technology)
 - [Getting started](#getting-started)
+- [Deployment](#deployment)
 - [HTTP API](#http-api)
 - [Project layout](#project-layout)
 - [Verification](#verification)
@@ -147,6 +148,53 @@ Set-Location D:\geocruxai
 Then open <http://127.0.0.1:8765/dashboard/> and run **New analysis**. The interactive API
 schema is at <http://127.0.0.1:8765/docs>.
 
+## Deployment
+
+GeoNex is a standard Python 3.12 web app, so it runs anywhere Python runs — a git-connected
+platform, a container, or another machine on your LAN. Three environment variables control how
+it listens (all optional; local defaults are unchanged):
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `GEONEX_HOST` | `127.0.0.1` | Bind address. Set `0.0.0.0` to accept connections from outside the box |
+| `GEONEX_PORT` | `PORT`, else `8765` | Listen port (a platform-injected `PORT` is picked up automatically) |
+| `GEONEX_ALLOWED_HOSTS` | `localhost,127.0.0.1,testserver` | Comma-separated `Host` allowlist; use `*` for any |
+
+### Option A — Git-connected host (Render, Railway, Fly, Koyeb)
+
+The repo ships [requirements.txt](requirements.txt), a [Procfile](Procfile) and a
+[render.yaml](render.yaml) blueprint. On Render:
+
+1. Push this repo to GitHub (if you are reading it there, it already is).
+2. In Render choose **New → Blueprint**, select the repo and apply. Render runs
+   `pip install -r requirements.txt` and starts `python backend/main.py` on the injected
+   `$PORT`, bound to `0.0.0.0` with `GEONEX_ALLOWED_HOSTS=*` (both preset in `render.yaml`).
+3. Open the generated `https://<name>.onrender.com` URL; `/dashboard/` is the entry point.
+
+Railway, Fly and Koyeb read the same start command. Set the three variables by hand if the
+platform does not use blueprints.
+
+### Option B — Docker (self-hosting)
+
+A [Dockerfile](Dockerfile) and [docker-compose.yml](docker-compose.yml) are included:
+
+```powershell
+docker compose up --build
+```
+
+The container serves `http://localhost:8765/` and mounts `./data` so saved pairs and runs
+persist between restarts.
+
+### Hosted-run notes
+
+- **Ephemeral disk.** Free tiers reset the filesystem on each deploy. Searches, saved pairs and
+  runs live in `data/`; attach a persistent disk or object storage to keep them. The committed
+  `data/` seeds a fresh instance with the sample run.
+- **Outbound internet is required** — the pipeline pulls imagery from Earth Search (AWS) and
+  map tiles from OpenStreetMap.
+- **No authentication.** Anyone with a public URL can use it. Put a reverse-proxy login or the
+  platform's password protection in front before sharing it widely.
+
 ## HTTP API
 
 All routes are served by the local process on `127.0.0.1:8765`. There is no authentication;
@@ -181,6 +229,9 @@ keep the loopback binding and use trusted local files.
 ```
 geocruxai/
 ├─ Start-GeoNex.cmd            # launcher: data folders + deps + server
+├─ requirements.txt            # pinned runtime dependencies
+├─ Procfile / render.yaml      # git-connected host start command and blueprint
+├─ Dockerfile / docker-compose.yml  # container self-hosting
 ├─ backend/
 │  ├─ main.py                  # FastAPI app, job pipeline and all routes
 │  ├─ download_pair.py         # Earth Search lookup + AWS scene download

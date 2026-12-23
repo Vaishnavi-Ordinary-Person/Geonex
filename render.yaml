@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: geonex
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python backend/main.py
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: GEONEX_HOST
+        value: 0.0.0.0
+      - key: GEONEX_ALLOWED_HOSTS
+        value: "*"

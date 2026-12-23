@@ -1,0 +1,9 @@
+.git
+.gitignore
+.venv
+.venv-1
+__pycache__
+*.pyc
+*.pyo
+GeoNex-Phase10.zip
+data/jobs

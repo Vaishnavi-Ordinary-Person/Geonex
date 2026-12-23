@@ -1,0 +1,13 @@
+services:
+  geonex:
+    build: .
+    image: geonex
+    ports:
+      - "8765:8765"
+    environment:
+      GEONEX_HOST: 0.0.0.0
+      GEONEX_PORT: "8765"
+      GEONEX_ALLOWED_HOSTS: "*"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
