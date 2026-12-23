@@ -6,10 +6,13 @@ services:
     region: singapore
     buildCommand: pip install -r requirements.txt
     startCommand: python backend/main.py
+    healthCheckPath: /
     autoDeploy: true
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
+      - key: PYTHONUNBUFFERED
+        value: "1"
       - key: GEONEX_HOST
         value: 0.0.0.0
       - key: GEONEX_ALLOWED_HOSTS
