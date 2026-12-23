@@ -1,0 +1,9 @@
+code,category,color,pixels,percent_valid,m2,hectares,km2,acres
+0,No change detected,#8495a6,62556,100.0,25022400.0,2502.24,25.0224,6183.169697223998
+1,Water loss,#fa834c,0,0.0,0.0,0.0,0.0,0.0
+2,Water gain,#34a6ff,0,0.0,0.0,0.0,0.0,0.0
+3,Vegetation loss,#ff4f72,0,0.0,0.0,0.0,0.0,0.0
+4,Vegetation gain,#2cdd91,0,0.0,0.0,0.0,0.0,0.0
+5,Possible built-up gain,#b887ff,0,0.0,0.0,0.0,0.0,0.0
+6,Appearance only,#f8ce49,0,0.0,0.0,0.0,0.0,0.0
+7,Uncertain,#f08beb,0,0.0,0.0,0.0,0.0,0.0

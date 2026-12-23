@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GeoNex · Hotspot explorer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/vendor/leaflet.css" />
+    <link rel="stylesheet" href="impact.css" />
+    <script defer src="/vendor/leaflet.js"></script>
+    <script defer src="/vendor/icons.js"></script>
+    <script defer src="impact.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 34 34" width="32" height="32">
+          <path
+            d="M2 22l15 8 15-8M2 16l15 8 15-8"
+            fill="none"
+            stroke="#37cfbc"
+            stroke-width="3"
+          />
+          <path d="M1 10L17 1l16 9-16 9z" fill="#53ebca" />
+          <path d="M8 10l9-5 9 5-9-2z" fill="#0b1827" /></svg
+        >GeoNex
+      </div>
+      <h1>Hotspot explorer</h1>
+      <select id="runs" hidden aria-label="Saved analysis"></select>
+      <a id="dashboard" href="../"><i data-lucide="arrow-left"></i>Dashboard</a>
+    </header>
+    <div id="loading" role="status">Reading the saved analysis…</div>
+    <main id="app" hidden>
+      <section class="summary">
+        <button id="priority" class="stat">
+          <span class="key"
+            >Impact score <i data-lucide="sliders-horizontal"></i
+          ></span>
+          <span class="measure"
+            ><b id="score"></b><small>/ 100</small><span id="band"></span
+          ></span>
+          <span id="weightHint"></span>
+        </button>
+        <div class="stat">
+          <span class="key">Area flagged</span><b id="flagged"></b
+          ><span id="flagPct"></span>
+        </div>
+        <button class="stat" id="quality">
+          <span class="key">Usable coverage<i data-lucide="info"></i></span
+          ><b id="coverage"></b><span id="coverageText"></span>
+        </button>
+        <div class="stat location">
+          <span class="key" id="study"></span><strong id="dates"></strong
+          ><span id="point"></span>
+        </div>
+        <button class="primary" id="downloads">
+          <i data-lucide="download"></i>Export
+        </button>
+      </section>
+      <section id="work">
+        <aside class="left">
+          <div class="filters">
+            <div class="row">
+              <h2>Hotspots <span id="count"></span></h2>
+              <button
+                id="method"
+                aria-label="Ranking method"
+                title="Ranking method"
+                class="bare"
+              >
+                <i data-lucide="circle-help"></i>
+              </button>
+            </div>
+            <select id="category" aria-label="Hotspot category"></select>
+            <div class="filterrow">
+              <label
+                >Min. pixels<input
+                  id="minimum"
+                  type="number"
+                  min="1"
+                  max="4000000"
+                  step="1"
+                  value="16"
+              /></label>
+              <label
+                >Sort by<select id="sort">
+                  <option value="rank_value">Area + signal</option>
+                  <option value="pixels">Area</option>
+                </select></label
+              >
+            </div>
+            <div id="selection"></div>
+          </div>
+          <div id="list" aria-label="Ranked patches"></div>
+          <div class="foot">
+            <button id="tune">
+              <i data-lucide="sliders-horizontal"></i>Adjust sensitivity
+            </button>
+          </div>
+        </aside>
+        <section id="mapShell">
+          <div
+            id="map"
+            aria-label="Georeferenced satellite image with selectable hotspots"
+          ></div>
+          <div id="switch">
+            <button data-side="before">Before</button
+            ><button data-side="after" aria-pressed="true">After</button>
+            <button
+              id="overlay"
+              aria-pressed="true"
+              title="Toggle hotspot boundaries"
+            >
+              <i data-lucide="layers"></i>Hotspots
+            </button>
+          </div>
+          <button
+            id="fit"
+            title="Fit analysis region"
+            aria-label="Fit analysis region"
+          >
+            <i data-lucide="scan"></i>
+          </button>
+          <div id="caption"></div>
+          <div id="tiles" hidden>Street tiles unavailable</div>
+        </section>
+        <aside class="right">
+          <div id="empty" hidden>
+            <i data-lucide="scan"></i>
+            <h2>No matching hotspots</h2>
+            <p id="emptyInfo"></p>
+            <button id="all">Show every patch</button>
+          </div>
+          <div id="inspect">
+            <div class="row">
+              <span id="rank"></span
+              ><button class="link" id="zoom">
+                <i data-lucide="locate-fixed"></i>Zoom to patch
+              </button>
+            </div>
+            <h2 id="name"></h2>
+            <div id="area"></div>
+            <div id="coordinates"></div>
+            <div id="crops">
+              <figure>
+                <img id="crop0" alt="Earlier Sentinel-2 crop" />
+                <figcaption id="date0"></figcaption>
+              </figure>
+              <figure>
+                <img id="crop1" alt="Later Sentinel-2 crop" />
+                <figcaption id="date1"></figcaption>
+              </figure>
+            </div>
+            <h3>Detection evidence</h3>
+            <div id="metrics"></div>
+            <p id="why"></p>
+            <p class="alert" id="warning"></p>
+            <button class="link" id="more">
+              All measurements<i data-lucide="arrow-up-right"></i>
+            </button>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <div id="error" role="alert" hidden></div>
+    <dialog id="dialog">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button class="bare" id="close" aria-label="Close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>

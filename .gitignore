@@ -1,0 +1,15 @@
+# Virtual environments
+.venv/
+.venv-1/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Build artifacts
+GeoNex-Phase10.zip
+
+# OS / editor
+Thumbs.db
+.DS_Store

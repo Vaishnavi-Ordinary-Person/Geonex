@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GeoNex · Change explorer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/vendor/leaflet.css" />
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="./dashboard.css" />
+    <script defer src="/vendor/leaflet.js"></script>
+    <script defer src="/vendor/icons.js"></script>
+    <script defer src="./dashboard.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./" aria-label="GeoNex dashboard"
+        ><svg aria-hidden="true" viewBox="0 0 34 34" width="32" height="32">
+          <path
+            d="M2 22l15 8 15-8M2 16l15 8 15-8"
+            fill="none"
+            stroke="#37cfbc"
+            stroke-width="3"
+          />
+          <path d="M1 10L17 1l16 9-16 9z" fill="#53ebca" />
+          <path d="M8 10l9-5 9 5-9-2z" fill="#0b1827" /></svg
+        >GeoNex</a
+      >
+      <div class="context">
+        <span id="location">Change explorer</span
+        ><span id="dates">Sentinel-2 L2A</span>
+      </div>
+      <span class="connection" id="connection" role="status">Connecting…</span>
+      <button class="history" id="history">
+        <i data-lucide="history"></i>Saved runs
+      </button>
+      <button id="back" hidden><i data-lucide="plus"></i>New analysis</button>
+    </header>
+    <main>
+      <aside id="sidebar">
+        <div id="setup">
+          <h1>New analysis</h1>
+          <p>Compare two Sentinel-2 observations over a 5 km × 5 km area.</p>
+          <fieldset id="inputs">
+            <div class="switch">
+              <button id="fresh" class="active" type="button">
+                <i data-lucide="map-pin"></i>From map</button
+              ><button id="local" type="button">
+                <i data-lucide="folder"></i>Saved pair
+              </button>
+            </div>
+            <form id="search">
+              <div class="row split">
+                <h2>Location</h2>
+                <button id="example" class="link" type="button">
+                  Try Bengaluru
+                </button>
+              </div>
+              <div class="cols">
+                <label
+                  >Latitude<input
+                    id="lat"
+                    type="number"
+                    min="-85"
+                    max="85"
+                    step="any"
+                    placeholder="12.9716"
+                    required
+                /></label>
+                <label
+                  >Longitude<input
+                    id="lon"
+                    type="number"
+                    min="-180"
+                    max="180"
+                    step="any"
+                    placeholder="77.5946"
+                    required
+                /></label>
+              </div>
+              <p>Click the map to fill in both coordinates.</p>
+              <h2>Time period</h2>
+              <div class="cols">
+                <label
+                  >Before<input
+                    type="month"
+                    value="2024-01"
+                    id="before"
+                    required
+                /></label>
+                <label
+                  >After<input type="month" value="2025-01" id="after" required
+                /></label>
+              </div>
+              <p>Similar seasons help reduce seasonal differences.</p>
+              <button id="find" class="primary wide">
+                <i data-lucide="search"></i> Find scenes
+              </button>
+              <div class="row split">
+                <button type="button" id="import" class="link">
+                  <i data-lucide="upload"></i>Import pair.json</button
+                ><a class="link" target="_blank" rel="noopener" href="/docs"
+                  >API docs <i data-lucide="arrow-up-right"></i
+                ></a>
+              </div>
+              <input
+                type="file"
+                id="file"
+                hidden
+                accept=".json,application/json"
+              />
+            </form>
+            <div id="savedBox" hidden>
+              <label>Processed imagery<select id="savedPairs"></select></label>
+              <p id="savedInfo"></p>
+            </div>
+            <section id="matched" hidden>
+              <h2 id="matchTitle">Choose scenes</h2>
+              <select id="pairs" aria-label="Available scene pairs"></select>
+              <div id="sceneInfo" class="info"></div>
+              <p>
+                Ranked by full-scene cloud cover. The analysis checks local
+                cloud and shadow pixels.
+              </p>
+            </section>
+            <div id="settings" hidden>
+              <details id="thresholds">
+                <summary>Edit thresholds</summary>
+                <div class="cols">
+                  <label
+                    >NDVI threshold<input
+                      type="number"
+                      min="0.01"
+                      max="2"
+                      step="0.01"
+                      id="ndvi"
+                      value="0.20"
+                      required
+                  /></label>
+                  <label
+                    >MNDWI threshold<input
+                      type="number"
+                      min="0.01"
+                      max="2"
+                      step="0.01"
+                      id="mndwi"
+                      value="0.15"
+                      required
+                  /></label>
+                  <label
+                    >NDBI threshold<input
+                      type="number"
+                      min="0.01"
+                      max="2"
+                      step="0.01"
+                      id="ndbi"
+                      value="0.20"
+                      required
+                  /></label>
+                  <label
+                    >RGB threshold<input
+                      type="number"
+                      min="0"
+                      max="1"
+                      step="0.01"
+                      id="rgb"
+                      value="0.15"
+                      required
+                  /></label>
+                  <label
+                    >SSIM limit<input
+                      type="number"
+                      min="-1"
+                      max="1"
+                      step="0.01"
+                      id="ssim"
+                      value="0.80"
+                      required
+                  /></label>
+                  <label
+                    >Min. pixels<input
+                      type="number"
+                      min="1"
+                      max="62500"
+                      step="1"
+                      id="min_pixels"
+                      value="4"
+                      required
+                  /></label>
+                </div>
+              </details>
+              <button id="run" type="button" class="primary wide">
+                <i data-lucide="play"></i>Run analysis
+              </button>
+            </div>
+          </fieldset>
+          <p id="privacy">
+            Search sends the selected point and months to Earth Search. The
+            basemap uses OpenStreetMap.
+          </p>
+        </div>
+
+        <div id="complete" hidden>
+          <div class="panel-body">
+            <div class="row split">
+              <h1>Scene pair</h1>
+              <button class="link" id="replace">
+                <i data-lucide="repeat-2"></i>Change
+              </button>
+            </div>
+            <div id="place"></div>
+            <div class="scene-list">
+              <button class="scene" data-mode="before">
+                <img id="thumb0" alt="" /><span
+                  ><small id="source0"></small><b id="date0"></b
+                ></span>
+              </button>
+              <button class="scene" data-mode="after">
+                <img id="thumb1" alt="" /><span
+                  ><small id="source1"></small><b id="date1"></b
+                ></span>
+              </button>
+            </div>
+            <button class="link metaButton" id="meta">
+              <i data-lucide="satellite"></i><span id="product"></span
+              ><i data-lucide="chevron-right"></i>
+            </button>
+            <hr />
+            <div class="row split">
+              <h2>Analysis region</h2>
+              <button class="link" id="clearRegion" hidden>Clear</button>
+            </div>
+            <p id="extent"></p>
+            <button id="draw" class="outline">
+              <i data-lucide="scan"></i>Draw region
+            </button>
+            <hr />
+            <div class="row split">
+              <h2>Sensitivity</h2>
+              <span id="preset"></span>
+            </div>
+            <label for="sensitivity" class="sr"
+              >Detection sensitivity preset</label
+            >
+            <input
+              type="range"
+              id="sensitivity"
+              min="0"
+              max="4"
+              step="1"
+              value="2"
+            />
+            <div class="row split ticks">
+              <span>Low</span><span>Standard</span><span>High</span>
+            </div>
+            <p id="settingNote">
+              Higher sensitivity lowers the change thresholds and can flag more
+              noise.
+            </p>
+            <div id="tuning"></div>
+          </div>
+          <div class="panel-actions">
+            <button id="apply" class="primary wide">
+              <i data-lucide="refresh-cw"></i
+              ><span id="applyText">Reanalyse</span>
+            </button>
+            <small id="runNote">Uses the saved imagery</small>
+          </div>
+        </div>
+      </aside>
+      <div id="center">
+        <div id="mapShell">
+          <div id="map" aria-label="Interactive satellite comparison map"></div>
+          <div class="chip" id="chip">
+            <i data-lucide="mouse-pointer-2"></i
+            ><span id="hint">Click to select a location</span>
+          </div>
+          <button
+            id="focus"
+            title="Fit selected area"
+            aria-label="Fit selected area"
+          >
+            <i data-lucide="scan"></i>
+          </button>
+          <div id="tileState">Loading basemap…</div>
+          <div id="mapControls" hidden>
+            <div class="switch">
+              <button data-mode="compare">
+                <i data-lucide="columns-2"></i>Compare
+              </button>
+              <button data-mode="changes">
+                <i data-lucide="layers-3"></i>Changes
+              </button>
+              <button data-mode="before">Before</button>
+              <button data-mode="after">After</button>
+            </div>
+          </div>
+          <div id="swipe" hidden>
+            <span class="date-tag first" id="beforeTag"></span
+            ><span class="date-tag second" id="afterTag"></span>
+            <div
+              id="divider"
+              role="slider"
+              tabindex="0"
+              aria-label="Before and after divider"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+            >
+              <div><i data-lucide="chevrons-left-right"></i></div>
+            </div>
+          </div>
+          <div id="overlayKey" hidden>
+            <div class="row">
+              <i id="keyColor"></i><strong id="layerCaption"></strong
+              ><button aria-label="Clear category filter" id="removeFilter">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+            <label id="opacityBox" class="row"
+              >Opacity<input
+                id="opacity"
+                type="range"
+                min="0"
+                max="100"
+                value="90"
+              /><span id="opct">90%</span></label
+            >
+          </div>
+          <button
+            id="quickDraw"
+            hidden
+            aria-label="Draw region on map"
+            title="Draw region on map"
+          >
+            <i data-lucide="square-dashed"></i>
+          </button>
+          <div
+            id="drawSurface"
+            hidden
+            aria-label="Mark opposite corners on the map"
+          ></div>
+          <div id="drawHelp" hidden>
+            <span id="drawHint"></span><button id="cancelDraw">Cancel</button>
+          </div>
+          <div id="draft" hidden>
+            <span id="dimensions"></span
+            ><button id="confirmRegion">Analyse region</button
+            ><button id="undo" aria-label="Clear region">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+        </div>
+        <section id="bottom" hidden>
+          <div id="tabBar">
+            <button id="hotTab" aria-pressed="true">
+              <i data-lucide="map-pin"></i>Hotspots <span id="spotCount"></span>
+            </button>
+            <button id="validationTab" aria-pressed="false">
+              <i data-lucide="shield-check"></i>Validation
+            </button>
+            <button class="link" id="homeView" hidden>Reset view</button>
+          </div>
+          <div class="scrollTable" id="regions">
+            <div id="hotList"></div>
+            <p id="hotInfo"></p>
+          </div>
+          <div id="validation" class="scrollTable" hidden></div>
+        </section>
+      </div>
+      <aside id="results" hidden>
+        <div class="panel-body">
+          <div class="row split">
+            <h1>Change summary</h1>
+            <select id="unit" aria-label="Area unit">
+              <option value="hectares">ha</option>
+              <option value="km2">km²</option>
+              <option value="acres">acres</option>
+              <option value="pixels">pixels</option>
+            </select>
+          </div>
+          <div class="metric">
+            <div class="row split">
+              <span>Flagged area</span><span id="share"></span>
+            </div>
+            <div id="area"></div>
+            <div id="coverage"></div>
+          </div>
+          <div class="row split">
+            <h2>Categories</h2>
+            <button class="link" id="clearFilter">Show all</button>
+          </div>
+          <div
+            id="chart"
+            role="group"
+            aria-label="Share of flagged area by category"
+          ></div>
+          <div id="categoryList"></div>
+          <p id="filterTip">Select a category to see it on the map.</p>
+          <hr />
+          <div class="row split">
+            <h2>Data quality</h2>
+            <button class="link" id="quality">
+              Details<i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+          <div id="qualityText" class="row split"></div>
+          <progress id="validBar" max="1"></progress>
+          <p id="caution"></p>
+        </div>
+        <div class="panel-actions row">
+          <a class="wide" id="report" rel="noopener" target="_blank"
+            ><i data-lucide="file-text"></i>Full report</a
+          ><button class="primary wide" id="export">
+            <i data-lucide="download"></i>Export
+          </button>
+        </div>
+      </aside>
+    </main>
+    <div id="status">
+      <div id="progress" role="status" hidden>
+        <strong id="stage"></strong><progress id="bar" max="100"></progress>
+        <p id="progressText"></p>
+      </div>
+      <div id="errorBox" role="alert" hidden>
+        <span id="error"></span
+        ><button id="dismiss" aria-label="Dismiss message">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+    </div>
+    <dialog id="dialog">
+      <div class="row split">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div id="list"></div>
+    </dialog>
+  </body>
+</html>

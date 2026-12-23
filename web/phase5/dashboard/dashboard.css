@@ -1,0 +1,1093 @@
+/* Phase 6 extends the shared Phase 5 type, form and Leaflet styles. */
+body {
+  --ink: #0b1220;
+  --teal: #007568;
+  --line: #dfe6eb;
+  --muted: #5d6d80;
+  color: #182839;
+  font-variant-numeric: tabular-nums;
+}
+header {
+  background: var(--ink);
+  height: 64px;
+  padding: 0 21px;
+  gap: 13px;
+}
+.brand {
+  color: white;
+  text-decoration: none;
+  gap: 8px;
+  margin-right: 10px;
+}
+.context {
+  padding-left: 23px;
+  border-left: 1px solid #304055;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 13px;
+}
+#location {
+  color: #e8eef6;
+  font-weight: 570;
+}
+#dates {
+  margin: 0;
+  letter-spacing: 0;
+  font-size: 13px;
+  color: #b7c7d5;
+}
+header button {
+  height: 36px;
+  border-radius: 7px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+.connection {
+  margin-right: 11px;
+  color: #84e6bf;
+  font-weight: 500;
+}
+#back {
+  background: #62e6c3;
+  color: #0a332c;
+}
+#back:hover {
+  background: #a4f3db;
+}
+main {
+  height: calc(100dvh - 64px);
+  grid-template-columns: minmax(350px, 390px) minmax(0, 1fr);
+}
+main > * {
+  min-height: 0;
+  min-width: 0;
+}
+#center {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+.viewing main {
+  grid-template-columns: clamp(254px, 20vw, 310px) minmax(0, 1fr) clamp(
+      303px,
+      23vw,
+      360px
+    );
+}
+.viewing #center {
+  grid-template-rows: minmax(0, 1fr) clamp(162px, 21vh, 227px);
+}
+#setup {
+  max-width: 425px;
+  margin: auto;
+}
+aside {
+  box-shadow: none;
+}
+#sidebar {
+  border-right: 1px solid var(--line);
+}
+#results {
+  border-left: 1px solid var(--line);
+}
+.viewing aside {
+  padding: 0;
+  scrollbar-width: thin;
+}
+#complete,
+#results {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+}
+.panel-body {
+  padding: 22px 20px 8px;
+}
+.panel-actions {
+  margin-top: auto;
+  padding: 15px 20px 17px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+}
+.panel-actions .wide {
+  margin: 0;
+  height: 41px;
+  font-size: 13px;
+}
+.panel-actions small {
+  text-align: center;
+  font-size: 11px;
+  display: block;
+  padding-top: 7px;
+}
+#report,
+.outline {
+  border: 1px solid #cdd8de;
+}
+h1 {
+  font-size: 22px;
+  font-weight: 680;
+}
+.viewing h1 {
+  font-size: 18px;
+  letter-spacing: -0.55px;
+  margin: 0;
+}
+h2 {
+  font-size: 14px;
+  letter-spacing: -0.2px;
+}
+.link {
+  font-size: 12px;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 18px 0;
+}
+#place {
+  font-size: 12px;
+  color: var(--muted);
+  display: none;
+}
+.scene-list {
+  display: grid;
+  gap: 8px;
+  margin: 13px 0 5px;
+}
+.scene {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 13px;
+}
+.scene.active {
+  border-color: #16a794;
+  background: #effbf9;
+}
+.scene img {
+  border-radius: 6px;
+  width: 60px;
+  height: 54px;
+  background: #e5edf0;
+  object-fit: cover;
+}
+.scene span,
+.scene b {
+  display: block;
+}
+.scene small {
+  font-size: 11px;
+  font-weight: 500;
+}
+.scene b {
+  font-weight: 620;
+  color: #102235;
+  font-size: 14px;
+  letter-spacing: -0.2px;
+  margin-top: 2px;
+}
+.metaButton {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 7px;
+  color: #506678;
+}
+.metaButton svg:last-child {
+  margin-left: auto;
+}
+.metaButton + hr {
+  margin-top: 11px;
+}
+.outline {
+  width: 100%;
+  height: 40px;
+}
+#extent,
+#filterTip,
+#settingNote,
+#caution,
+#hotInfo {
+  font-size: 12px;
+  margin: 6px 0 11px;
+  line-height: 1.5;
+}
+#preset {
+  font-size: 11px;
+  color: #07665d;
+  border-radius: 5px;
+  background: #e1f6f1;
+  font-weight: 630;
+  padding: 3px 8px;
+}
+#sensitivity {
+  display: block;
+  width: 100%;
+  margin: 16px 0 4px;
+  cursor: pointer;
+  accent-color: var(--teal);
+}
+.ticks {
+  color: var(--muted);
+  font-size: 11px;
+}
+#settingNote {
+  margin: 11px 0;
+}
+#tuning summary {
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 600;
+}
+#tuning details {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+#tuning .cols {
+  gap: 10px;
+}
+#tuning label {
+  font-size: 11px;
+}
+#tuning input {
+  padding: 6px;
+  height: 35px;
+  font-size: 12px;
+}
+#unit {
+  width: auto;
+  margin: 0;
+  padding: 4px 6px;
+  font-size: 12px;
+  cursor: pointer;
+  height: 30px;
+  font-weight: 550;
+}
+.metric {
+  border: 1px solid #cfe9e4;
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin: 15px 0 14px;
+  background: #eff9f7;
+  color: #153a37;
+  font-size: 12px;
+  font-weight: 560;
+}
+#area {
+  font-size: clamp(27px, 2.25vw, 35px);
+  font-weight: 660;
+  letter-spacing: -1.3px;
+  margin: 1px 0;
+}
+#coverage,
+#share {
+  font-size: 11px;
+  color: #476966;
+  font-weight: 480;
+}
+#share {
+  color: #037064;
+  font-weight: 610;
+}
+#chart {
+  height: 14px;
+  border-radius: 4px;
+  margin: 10px 0 11px;
+  display: flex;
+  overflow: hidden;
+  background: #e9eff2;
+  gap: 0;
+}
+#chart button {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  min-width: 0;
+  transition: opacity 0.12s;
+}
+#chart button:hover {
+  opacity: 0.7;
+}
+#chart button.active {
+  box-shadow: inset 0 0 0 2px #123241;
+}
+#chart button:focus-visible {
+  outline-offset: -2px;
+  outline-color: #102434;
+}
+#categoryList button {
+  font-size: 12px;
+  padding: 9px 5px;
+  grid-template-columns: 10px 1fr auto;
+  gap: 8px;
+  border-radius: 6px;
+}
+#categoryList button:disabled {
+  opacity: 1;
+  color: #64758a;
+  background: white;
+}
+#categoryList b {
+  font-size: 12px;
+}
+#categoryList button.active {
+  background: #dff5ef;
+}
+#filterTip {
+  margin: 6px 0;
+  color: #556879;
+  min-height: 18px;
+}
+#qualityText {
+  font-size: 12px;
+  margin: 5px 0 7px;
+  color: #456070;
+}
+#qualityText b {
+  color: #006e62;
+}
+#validBar {
+  height: 6px;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e8eef0;
+  margin: 4px 0 12px;
+}
+#validBar::-webkit-progress-bar {
+  background: #e8eef0;
+}
+#validBar::-webkit-progress-value {
+  background: #169d8d;
+  border-radius: 10px;
+}
+#caution {
+  color: #66512d;
+  background: #fff6e4;
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+#caution.warn {
+  color: #9c312a;
+  background: #fce6e5;
+}
+#report {
+  color: #253949;
+}
+#report:hover {
+  background: #f3f9f7;
+}
+#export {
+  width: 82%;
+}
+#status {
+  position: fixed;
+  left: 50%;
+  top: 76px;
+  transform: translateX(-50%);
+  z-index: 15;
+  width: min(390px, 90vw);
+  pointer-events: none;
+}
+#progress,
+#errorBox {
+  pointer-events: auto;
+  padding: 17px;
+  background: white;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 30px #09183033;
+  margin: 0 auto 8px;
+}
+#errorBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffeff1;
+}
+#error {
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+#dismiss {
+  padding: 5px;
+  background: none;
+}
+dialog #list {
+  margin-top: 18px;
+}
+#list small {
+  overflow-wrap: anywhere;
+}
+#list b {
+  white-space: nowrap;
+}
+#list a {
+  overflow-wrap: anywhere;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Map. The tile filter leaves both satellite overlays unmodified. */
+.viewing #map {
+  background: #344950;
+}
+.viewing .leaflet-tile-pane {
+  filter: grayscale(0.8) saturate(0.7) brightness(0.86);
+  opacity: 0.6;
+}
+.viewing .leaflet-image-layer {
+  box-shadow: none;
+}
+#mapShell {
+  overflow: hidden;
+}
+#map .leaflet-control-zoom {
+  margin: 17px 15px;
+}
+#map .leaflet-control-zoom a {
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  background: #fff;
+  color: #263c4b;
+}
+#map .leaflet-control-zoom a.leaflet-disabled {
+  color: #aaa;
+}
+#map .leaflet-control-scale {
+  margin: 0 0 8px 10px;
+}
+#focus,
+#quickDraw {
+  right: 15px;
+  top: 94px;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  position: absolute;
+  z-index: 3;
+  box-shadow: 0 2px 10px #0b152a44;
+}
+#quickDraw {
+  top: 136px;
+}
+#mapControls {
+  top: 16px;
+  bottom: auto;
+  border-radius: 10px;
+  width: auto;
+  padding: 4px;
+  box-shadow: 0 1px 10px #10203233;
+  z-index: 5;
+}
+#mapControls .switch {
+  background: none;
+  padding: 0;
+  gap: 2px;
+}
+#mapControls button {
+  padding: 10px 14px;
+  gap: 6px;
+  font-size: 12px;
+  border-radius: 7px;
+  color: #354559;
+}
+#mapControls button:hover {
+  background: #e8f6f3;
+}
+#mapControls button.active {
+  background: #102135;
+  color: #fff;
+  box-shadow: none;
+}
+#mapControls .lucide {
+  width: 15px;
+  height: 15px;
+}
+#swipe {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.date-tag,
+#overlayKey,
+#drawHelp,
+#draft {
+  position: absolute;
+  bottom: 30px;
+  background: #0b1528f2;
+  color: #fff;
+  box-shadow: 0 2px 12px #0b192b40;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.date-tag {
+  padding: 9px 12px;
+  font-weight: 550;
+  z-index: 2;
+}
+.first {
+  left: 16px;
+}
+.second {
+  right: 16px;
+}
+#divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  margin-left: -12px;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: ew-resize;
+  display: grid;
+  place-items: center;
+  outline: none;
+}
+#divider:before {
+  content: "";
+  width: 3px;
+  height: 100%;
+  background: white;
+  box-shadow: 0 1px 6px #0009;
+  position: absolute;
+}
+#divider div {
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 14px #0006;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #153146;
+  margin: 0 -9px;
+}
+#divider:focus-visible div {
+  outline: 3px solid #20efc0;
+}
+#divider .lucide {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.2;
+}
+#overlayKey,
+#draft,
+#drawHelp {
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: max-content;
+  max-width: 95%;
+  padding: 10px 13px;
+}
+#overlayKey .row {
+  justify-content: center;
+}
+#overlayKey strong {
+  font-size: 12px;
+  font-weight: 580;
+}
+#keyColor,
+#hotList i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+#opacityBox {
+  padding: 7px 0 0;
+  color: #d8e3ee;
+  gap: 10px;
+  font-size: 11px;
+}
+#opacity {
+  width: 115px;
+  accent-color: #4ee6bf;
+  cursor: pointer;
+}
+#opct {
+  min-width: 30px;
+}
+#removeFilter,
+#undo {
+  padding: 3px;
+  background: transparent;
+  color: white;
+}
+#removeFilter .lucide {
+  width: 13px;
+  height: 13px;
+}
+#drawSurface {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+#drawHelp,
+#draft {
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 14px;
+}
+#drawHelp {
+  bottom: auto;
+  top: 12px;
+}
+#draft {
+  bottom: auto;
+  top: 76px;
+}
+#drawHelp button,
+#confirmRegion {
+  padding: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#confirmRegion {
+  background: #65e6c6;
+  color: #0b302e;
+}
+#mapShell.drawing #swipe,
+#mapShell.drawing #mapControls,
+#mapShell.drawing #overlayKey,
+#mapShell.drawing .leaflet-top,
+#mapShell.drawing #focus {
+  display: none;
+}
+#tileState {
+  top: auto;
+  bottom: 76px;
+  right: auto;
+  left: 10px;
+}
+.target {
+  filter: drop-shadow(0 0 3px black);
+}
+#bottom {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+#tabBar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  gap: 22px;
+  padding: 0 18px;
+  flex-shrink: 0;
+}
+#tabBar button {
+  padding: 13px 1px;
+  border-radius: 0;
+  font-size: 13px;
+  gap: 7px;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: #617487;
+}
+#tabBar button[aria-pressed="true"] {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+#tabBar .lucide {
+  height: 15px;
+  width: 15px;
+}
+#spotCount {
+  padding: 2px 6px;
+  font-size: 11px;
+  border-radius: 5px;
+  background: #e3f4f0;
+  color: #0e695d;
+}
+#tabBar #homeView {
+  font-size: 12px;
+  color: var(--teal);
+  margin-left: auto;
+}
+.scrollTable {
+  overflow: auto;
+  scrollbar-width: thin;
+  min-height: 0;
+  padding: 4px 14px 8px;
+}
+#hotList button {
+  border-radius: 6px;
+  display: grid;
+  grid-template-columns: 22px 10px 1.2fr 1fr auto 16px;
+  gap: 9px;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 520;
+  text-align: left;
+  padding: 9px 8px;
+}
+#hotList small {
+  font-size: 11px;
+  letter-spacing: -0.1px;
+  font-weight: 460;
+}
+#hotList b {
+  font-weight: 610;
+}
+#hotList button.picked {
+  background: #e0f5f0;
+}
+#hotList button span:last-child {
+  text-align: right;
+  font-size: 14px;
+  color: var(--teal);
+}
+#hotInfo {
+  padding: 0 7px;
+}
+#validation {
+  padding: 16px 20px;
+  font-size: 13px;
+}
+#validation p {
+  font-size: 12px;
+}
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 22px;
+  margin-top: 8px;
+}
+.metrics b,
+.metrics small {
+  display: block;
+  text-transform: capitalize;
+}
+@media (min-width: 781px) and (max-height: 815px) {
+  .panel-body {
+    padding: 14px 17px 5px;
+  }
+  .scene img {
+    width: 50px;
+    height: 44px;
+  }
+  .scene {
+    padding: 6px;
+  }
+  .panel-actions {
+    padding: 11px 17px;
+  }
+  hr {
+    margin: 12px 0;
+  }
+  .metric {
+    margin: 10px 0;
+    padding: 10px 14px;
+  }
+  .scene-list {
+    margin: 7px 0 2px;
+  }
+  #categoryList button {
+    padding: 6px 4px;
+  }
+  #chart {
+    margin: 5px 0 7px;
+  }
+  #area {
+    line-height: 1.2;
+    margin: 4px 0;
+  }
+  #caution {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+  #sensitivity {
+    margin-top: 10px;
+  }
+  #tabBar button {
+    padding: 10px 0;
+  }
+  .viewing #center {
+    grid-template-rows: minmax(0, 1fr) 145px;
+  }
+}
+@media (max-width: 1199px) {
+  #dates {
+    display: none;
+  }
+  .panel-body {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  #mapControls button {
+    padding: 10px 11px;
+    font-size: 12px;
+  }
+  #mapControls button .lucide {
+    display: none;
+  }
+  .date-tag {
+    font-size: 11px;
+    padding: 8px;
+  }
+  .first {
+    left: 9px;
+  }
+  .second {
+    right: 9px;
+  }
+  #hotList button {
+    grid-template-columns: 20px 10px 1fr auto 16px;
+  }
+  #hotList .coords {
+    display: none;
+  }
+}
+@media (min-width: 781px) and (max-width: 1030px) {
+  .viewing main {
+    grid-template-columns: minmax(0, 1fr) 295px;
+    grid-template-rows: minmax(525px, calc(100dvh - 64px)) auto;
+    height: auto;
+  }
+  .viewing #sidebar {
+    grid-row: 2;
+    grid-column: 1/-1;
+    border-top: 1px solid var(--line);
+  }
+  .viewing #complete {
+    display: grid;
+    grid-template-columns: 1fr 210px;
+    align-items: center;
+  }
+  .viewing #sidebar .panel-actions {
+    border-top: 0;
+    margin: 0;
+    position: static;
+  }
+  .scene-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #settingNote {
+    margin-bottom: 0;
+  }
+  .connection {
+    display: none;
+  }
+  #history {
+    margin-left: auto;
+  }
+}
+@media (max-width: 850px) {
+  .context {
+    display: none;
+  }
+  #mapControls button {
+    padding: 9px;
+  }
+}
+@media (max-width: 780px) {
+  header {
+    height: 56px;
+    gap: 8px;
+    padding: 0 12px;
+  }
+  header .brand {
+    font-size: 20px;
+    gap: 5px;
+    margin: 0;
+  }
+  header .brand svg {
+    width: 26px;
+    height: 26px;
+  }
+  header button {
+    font-size: 12px;
+    gap: 5px;
+    height: 33px;
+    padding: 6px 9px;
+  }
+  .connection {
+    display: none;
+  }
+  #history {
+    margin-left: auto;
+  }
+  main,
+  .viewing main {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  #center,
+  .viewing #center {
+    display: contents;
+  }
+  #mapShell {
+    order: -2;
+    height: 46svh;
+    min-height: 330px;
+  }
+  .viewing #mapShell {
+    height: 55svh;
+    min-height: 386px;
+  }
+  #mapControls {
+    top: 11px;
+    padding: 3px;
+    width: auto;
+    max-width: 98%;
+  }
+  #mapControls button {
+    font-size: 11px;
+    padding: 9px;
+  }
+  #map .leaflet-control-zoom {
+    margin: 56px 10px;
+  }
+  #focus,
+  #quickDraw {
+    right: 10px;
+    top: 132px;
+  }
+  #quickDraw {
+    top: 173px;
+  }
+  #bottom {
+    height: 205px;
+    order: 3;
+    border-top: 1px solid var(--line);
+  }
+  #results {
+    order: -1;
+    border: 0;
+  }
+  #sidebar {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .viewing aside {
+    min-height: auto;
+    overflow: visible;
+  }
+  .viewing #complete,
+  .viewing #results {
+    min-height: auto;
+  }
+  #place {
+    display: block;
+  }
+  .panel-body {
+    padding: 17px 18px 7px;
+  }
+  .panel-actions {
+    border: 0;
+    padding: 8px 18px 15px;
+    position: static;
+  }
+  #categoryList button {
+    padding: 8px 5px;
+  }
+  .metric {
+    margin: 11px 0 6px;
+    padding: 13px 16px;
+  }
+  #area {
+    font-size: 30px;
+  }
+  .date-tag {
+    font-size: 10px;
+    bottom: 24px;
+  }
+  #drawHelp {
+    top: 10px;
+  }
+  #draft {
+    top: 54px;
+    gap: 6px;
+    font-size: 11px;
+  }
+  #map .leaflet-control-attribution {
+    font-size: 10px;
+  }
+  #tabBar {
+    gap: 12px;
+    padding: 0 12px;
+  }
+  #tabBar button {
+    font-size: 12px;
+  }
+  #tabBar #homeView {
+    font-size: 11px;
+  }
+  #setup {
+    padding: 0 0 10px;
+  }
+  #status {
+    top: 61px;
+  }
+}
+@media (max-width: 400px) {
+  header button .lucide,
+  #tabBar .lucide {
+    display: none;
+  }
+  header button {
+    font-size: 11px;
+  }
+  header {
+    padding: 0 9px;
+    gap: 6px;
+  }
+  #mapControls button {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+  #tabBar {
+    gap: 9px;
+  }
+}
+#mapControls .switch button {
+  flex: 0 0 auto;
+}
+#hotList .lucide {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+@media (min-width: 1200px) and (max-width: 1300px) {
+  #mapControls button {
+    padding: 10px 11px;
+  }
+}
+@media (min-width: 1031px) and (max-width: 1100px) {
+  #mapControls button {
+    padding: 9px;
+  }
+}
+@media (min-width: 781px) and (max-width: 1030px) {
+  #place {
+    display: block;
+  }
+}

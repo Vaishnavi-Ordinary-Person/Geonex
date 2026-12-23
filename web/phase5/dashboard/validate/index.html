@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GeoNex · Reference review</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./review.css" />
+    <script defer src="/vendor/icons.js"></script>
+    <script defer src="./review.js"></script>
+  </head>
+  <body>
+    <header>
+      <span class="brand"
+        ><svg aria-hidden="true" viewBox="0 0 34 34" width="31" height="31">
+          <path
+            d="M2 22l15 8 15-8M2 16l15 8 15-8"
+            fill="none"
+            stroke="#37cfbc"
+            stroke-width="3"
+          />
+          <path d="M1 10L17 1l16 9-16 9z" fill="#53ebca" />
+          <path d="M8 10l9-5 9 5-9-2z" fill="#0b1827" /></svg
+        >GeoNex</span
+      >
+      <span class="section">Reference review</span>
+      <span class="privacy"
+        ><i data-lucide="eye-off"></i>Predictions hidden</span
+      >
+      <a id="back" href="../"><i data-lucide="arrow-left"></i>Dashboard</a>
+    </header>
+    <div id="loading" role="status">Loading available runs…</div>
+    <main hidden id="app">
+      <div class="heading">
+        <div>
+          <h1>Validate change detection</h1>
+          <div class="muted" id="place"></div>
+        </div>
+        <div class="flex runChoice">
+          <label for="run">Saved run</label
+          ><select id="run" aria-label="Saved run"></select
+          ><button id="history">
+            <i data-lucide="chart-no-axes-column"></i>View scores
+          </button>
+        </div>
+      </div>
+      <div class="workspace">
+        <section id="stage">
+          <div class="tools flex">
+            <div class="group flex">
+              <button id="minus" aria-label="Zoom out">
+                <i data-lucide="minus"></i>
+              </button>
+              <output id="zoom">1×</output>
+              <button id="plus" aria-label="Zoom in">
+                <i data-lucide="plus"></i>
+              </button>
+              <button
+                id="fit"
+                title="Fit usable area"
+                aria-label="Fit usable area"
+              >
+                <i data-lucide="scan"></i>
+              </button>
+            </div>
+            <button id="pan" data-tool="pan" title="Drag both images">
+              <i data-lucide="hand"></i>Pan
+            </button>
+            <button
+              id="visibility"
+              aria-pressed="true"
+              title="Toggle your reference marks"
+            >
+              <i data-lucide="eye"></i><span>Labels</span>
+            </button>
+            <button id="random">
+              <i data-lucide="shuffle"></i>Random pixel
+            </button>
+          </div>
+          <div class="images">
+            <figure>
+              <figcaption>
+                <strong>Before</strong><span id="date1"></span>
+              </figcaption>
+              <canvas
+                id="before"
+                width="800"
+                height="800"
+                aria-label="Before, click to label a pixel"
+              ></canvas>
+            </figure>
+            <figure>
+              <figcaption>
+                <strong>After</strong><span id="date2"></span>
+              </figcaption>
+              <canvas
+                id="after"
+                width="800"
+                height="800"
+                aria-label="After, click to label a pixel"
+              ></canvas>
+            </figure>
+          </div>
+          <div class="position flex">
+            <span class="flex" id="coords"
+              ><i data-lucide="crosshair"></i
+              ><span id="cell">Move over a pixel</span></span
+            ><span id="grid"></span>
+          </div>
+          <div class="quick flex" id="quick" hidden>
+            <span>Selected pixel</span>
+            <button id="qs">Stable <kbd>S</kbd></button
+            ><button id="qc">Changed <kbd>C</kbd></button
+            ><button id="next">Skip <kbd>N</kbd></button>
+          </div>
+          <div class="tip">
+            <i data-lucide="info"></i>
+            <div>
+              <strong>Compare the same spot on both dates.</strong> Select a
+              label and click either image. Use the wheel to zoom, or pan to
+              inspect details. Leave uncertain pixels unmarked. Dark masked
+              areas are excluded.
+            </div>
+          </div>
+        </section>
+        <aside>
+          <div class="row">
+            <h2>Reference labels</h2>
+            <button id="upload" class="link">
+              <i data-lucide="upload"></i>Upload mask
+            </button>
+          </div>
+          <label class="row" id="format"
+            >Label format<select id="schema">
+              <option value="binary">Binary</option>
+              <option value="categories">By category</option>
+            </select></label
+          >
+          <div class="pair">
+            <button id="stable" data-tool="stable">
+              <span class="dot"></span>Stable
+            </button>
+            <button id="change" data-tool="change">
+              <span class="dot coral"></span>Changed
+            </button>
+          </div>
+          <label id="classBox" hidden
+            >Changed category<select id="category"></select
+          ></label>
+          <div class="row edits">
+            <button data-tool="erase" id="erase">
+              <i data-lucide="eraser"></i>Erase
+            </button>
+            <button id="undo" aria-label="Undo" title="Undo">
+              <i data-lucide="undo-2"></i>
+            </button>
+            <button id="redo" aria-label="Redo" title="Redo">
+              <i data-lucide="redo-2"></i>
+            </button>
+            <button id="clear" title="Clear draft" aria-label="Clear draft">
+              <i data-lucide="trash-2"></i>
+            </button>
+          </div>
+          <hr />
+          <div class="row">
+            <h2>Sample</h2>
+            <span id="draft"></span>
+          </div>
+          <div class="row count">
+            <strong id="total">0</strong><span id="pct"></span>
+          </div>
+          <div class="bar">
+            <div id="stableBar"></div>
+            <div id="changedBar"></div>
+          </div>
+          <div class="row dist">
+            <span class="flex"
+              ><i class="dot"></i>Stable <b id="nStable"></b></span
+            ><span class="flex"
+              ><i class="dot coral"></i>Changed <b id="nChanged"></b
+            ></span>
+          </div>
+          <p id="help"></p>
+          <button id="saveMask" class="link">
+            <i data-lucide="download"></i>Download draft PNG
+          </button>
+          <hr />
+          <label
+            >Reference source <span class="muted">(optional)</span
+            ><input
+              id="note"
+              maxlength="280"
+              placeholder="e.g. field survey or dated imagery"
+          /></label>
+          <label class="check"
+            ><input id="declare" type="checkbox" /><span
+              >I labeled these pixels independently of the predictions and kept
+              them out of threshold tuning.</span
+            ></label
+          >
+          <button class="primary wide" id="score">
+            Calculate scores <i data-lucide="arrow-right"></i>
+          </button>
+          <p id="saved">Each submission is saved separately for this run.</p>
+        </aside>
+      </div>
+    </main>
+    <div id="notice" hidden role="status"></div>
+    <dialog id="importBox">
+      <div class="row">
+        <h2>Import reference mask</h2>
+        <button class="close" aria-label="Close import">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <p id="requirements"></p>
+      <div id="codes"></div>
+      <p>
+        Use the original grid and row order, without rotation, resizing or
+        transparency. A PNG carries no reliable map alignment. Check the dates
+        and location yourself.
+      </p>
+      <button class="link" id="gridInfo">
+        <i data-lucide="download"></i>Download grid metadata
+      </button>
+      <label class="check"
+        ><input type="checkbox" id="aligned" /><span
+          >I verified this reference matches the acquisition pair and grid.
+          Importing will replace the current draft.</span
+        ></label
+      >
+      <input id="file" type="file" accept="image/png,.png" disabled />
+      <p class="problem" id="importError" role="alert"></p>
+    </dialog>
+    <dialog id="scores">
+      <div class="row">
+        <h2>Validation results</h2>
+        <button class="close" aria-label="Close results">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <p id="scoreInfo"></p>
+      <select id="versions" aria-label="Validation submission"></select>
+      <div id="details"></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GeoNex · Satellite change analysis</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/vendor/leaflet.css" />
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/vendor/leaflet.js"></script>
+    <script defer src="/vendor/icons.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 34 34" width="34" height="34">
+          <path
+            d="M2 22l15 8 15-8M2 16l15 8 15-8"
+            fill="none"
+            stroke="#37cfbc"
+            stroke-width="3"
+          />
+          <path d="M1 10L17 1l16 9-16 9z" fill="#53ebca" />
+          <path d="M8 10l9-5 9 5-9-2z" fill="#0b1827" /></svg
+        >GeoNex
+      </div>
+      <span class="subtitle">Satellite change analysis</span>
+      <span class="connection" id="connection">Connecting…</span>
+      <button class="history" id="history">
+        <i data-lucide="history"></i> Saved runs
+      </button>
+    </header>
+    <main>
+      <aside id="sidebar">
+        <div id="setup">
+          <h1>New analysis</h1>
+          <p>Compare two Sentinel-2 observations over a 5 km × 5 km area.</p>
+          <fieldset id="inputs">
+            <div class="switch">
+              <button id="fresh" class="active" type="button">
+                <i data-lucide="map-pin"></i>From map</button
+              ><button id="local" type="button">
+                <i data-lucide="folder"></i>Saved pair
+              </button>
+            </div>
+            <form id="search">
+              <div class="row split">
+                <h2>Location</h2>
+                <button id="example" class="link" type="button">
+                  Try Bengaluru
+                </button>
+              </div>
+              <div class="cols">
+                <label
+                  >Latitude<input
+                    id="lat"
+                    type="number"
+                    min="-85"
+                    max="85"
+                    step="any"
+                    placeholder="12.9716"
+                    required
+                /></label>
+                <label
+                  >Longitude<input
+                    id="lon"
+                    type="number"
+                    min="-180"
+                    max="180"
+                    step="any"
+                    placeholder="77.5946"
+                    required
+                /></label>
+              </div>
+              <p>Click the map to fill in both coordinates.</p>
+              <h2>Time period</h2>
+              <div class="cols">
+                <label
+                  >Before<input
+                    type="month"
+                    value="2024-01"
+                    id="before"
+                    required
+                /></label>
+                <label
+                  >After<input type="month" value="2025-01" id="after" required
+                /></label>
+              </div>
+              <p>Similar seasons help reduce seasonal differences.</p>
+              <button id="find" class="primary wide">
+                <i data-lucide="search"></i> Find scenes
+              </button>
+              <div class="row split">
+                <button type="button" id="import" class="link">
+                  <i data-lucide="upload"></i>Import pair.json</button
+                ><a class="link" target="_blank" rel="noopener" href="/docs"
+                  >API docs <i data-lucide="arrow-up-right"></i
+                ></a>
+              </div>
+              <input
+                type="file"
+                id="file"
+                hidden
+                accept=".json,application/json"
+              />
+            </form>
+            <div id="savedBox" hidden>
+              <label>Processed imagery<select id="savedPairs"></select></label>
+              <p id="savedInfo"></p>
+            </div>
+            <section id="matched" hidden>
+              <h2 id="matchTitle">Choose scenes</h2>
+              <select id="pairs" aria-label="Available scene pairs"></select>
+              <div id="sceneInfo" class="info"></div>
+              <p>
+                Ranked by full-scene cloud cover. The analysis checks local
+                cloud and shadow pixels.
+              </p>
+            </section>
+            <div id="settings" hidden>
+              <details>
+                <summary>Detection settings</summary>
+                <div class="cols">
+                  <label
+                    >NDVI threshold<input
+                      type="number"
+                      min="0.01"
+                      max="2"
+                      step="0.01"
+                      id="ndvi"
+                      value="0.20"
+                      required
+                  /></label>
+                  <label
+                    >MNDWI threshold<input
+                      type="number"
+                      min="0.01"
+                      max="2"
+                      step="0.01"
+                      id="mndwi"
+                      value="0.15"
+                      required
+                  /></label>
+                  <label
+                    >NDBI threshold<input
+                      type="number"
+                      min="0.01"
+                      max="2"
+                      step="0.01"
+                      id="ndbi"
+                      value="0.20"
+                      required
+                  /></label>
+                  <label
+                    >RGB threshold<input
+                      type="number"
+                      min="0"
+                      max="1"
+                      step="0.01"
+                      id="rgb"
+                      value="0.15"
+                      required
+                  /></label>
+                  <label
+                    >SSIM limit<input
+                      type="number"
+                      min="-1"
+                      max="1"
+                      step="0.01"
+                      id="ssim"
+                      value="0.80"
+                      required
+                  /></label>
+                  <label
+                    >Min. pixels<input
+                      type="number"
+                      min="1"
+                      max="62500"
+                      step="1"
+                      id="min_pixels"
+                      value="4"
+                      required
+                  /></label>
+                </div>
+              </details>
+              <button id="run" type="button" class="primary wide">
+                <i data-lucide="play"></i>Run analysis
+              </button>
+            </div>
+          </fieldset>
+          <p id="privacy">
+            Search sends the selected point and months to Earth Search. The
+            basemap uses OpenStreetMap.
+          </p>
+        </div>
+        <div id="progress" role="status" hidden>
+          <strong id="stage"></strong><progress id="bar" max="100"></progress>
+          <p id="progressText"></p>
+        </div>
+        <div id="error" role="alert" hidden></div>
+        <div id="complete" hidden>
+          <div class="row split">
+            <span class="pill">Analysis complete</span
+            ><button id="back" class="link">
+              <i data-lucide="plus"></i> New analysis
+            </button>
+          </div>
+          <h1 id="dates"></h1>
+          <p id="place"></p>
+          <div class="total">
+            <small>Area flagged</small>
+            <div id="area"></div>
+            <p id="coverage"></p>
+          </div>
+          <div class="row split">
+            <h2>Change categories</h2>
+            <button class="link" id="clearFilter">Show all</button>
+          </div>
+          <div id="categoryList"></div>
+          <p>
+            Choose a category to isolate it on the map. Totals include uncertain
+            and appearance-only signals.
+          </p>
+          <div class="warning" id="caution"></div>
+          <a class="primary wide" id="report" target="_blank" rel="noopener"
+            >Open full report <i data-lucide="arrow-up-right"></i
+          ></a>
+          <div class="row split">
+            <button class="link" id="rerun">
+              <i data-lucide="sliders-horizontal"></i> Adjust settings</button
+            ><button class="link" id="export">
+              <i data-lucide="download"></i> Export files
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div id="mapShell">
+        <div id="map" aria-label="Select a location on the map"></div>
+        <div class="chip" id="chip">
+          <i data-lucide="mouse-pointer-2"></i
+          ><span id="hint">Click to select a location</span>
+        </div>
+        <button
+          id="focus"
+          title="Fit selected area"
+          aria-label="Fit selected area"
+        >
+          <i data-lucide="scan"></i>
+        </button>
+        <div id="tileState">Loading basemap…</div>
+        <div id="mapControls" hidden>
+          <div class="switch">
+            <button data-mode="before">Before</button
+            ><button data-mode="after">After</button
+            ><button class="active" data-mode="changes">Changes</button>
+          </div>
+          <label id="opacityBox" class="row"
+            >Opacity<input
+              id="opacity"
+              type="range"
+              min="0"
+              max="100"
+              value="90"
+            /><span id="opct">90%</span></label
+          >
+        </div>
+      </div>
+    </main>
+    <dialog id="dialog">
+      <div class="row split">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div id="list"></div>
+    </dialog>
+  </body>
+</html>

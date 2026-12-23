@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoNex | Change report</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;background:#f0f4f7;color:#112339;--muted:#556979;--line:#dae3ea;--teal:#087465}
+header{background:#0b182a;color:white}
+.wrap{width:min(1140px,94%);margin:auto}
+.row,.brand,.tabbar,.tabs,.legend,h2,.stats{display:flex;align-items:center;gap:12px}
+.row,h2,.tabbar{justify-content:space-between}
+header .row{height:66px}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.7px}
+.brand small{color:#bdcddd;border-left:1px solid #465267;padding-left:14px;letter-spacing:0;font-weight:450;font-size:14px}
+.status{font-size:12px;color:#74e8ce}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,2.5vw,32px);letter-spacing:-1px}
+h2{font-size:17px;letter-spacing:-.4px;margin-bottom:14px;justify-content:space-between}
+p,summary,.muted{color:var(--muted);font-size:13px}
+.heading{padding:24px 0 20px}
+.heading p{margin-top:4px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}
+section,details{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 8px #25375304}
+aside{display:grid;gap:16px}
+aside section,details{padding:20px}
+.tabs{gap:4px;flex-wrap:wrap;padding:10px}
+button,select,a{font:600 13px system-ui;cursor:pointer;color:#415567;background:white;border:1px solid var(--line);border-radius:7px;padding:8px 10px;text-decoration:none}
+button{border-color:transparent}
+button:hover,button.active{background:#e0f4ee;color:var(--teal)}
+a{background:var(--teal);color:white;padding:10px 16px}
+#viewport{position:relative;isolation:isolate;background:#071019;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#scene{position:relative;width:min(100%,max(390px,55vh));line-height:0}
+#image{width:100%}
+#top{position:absolute;left:0;top:0;width:100%;image-rendering:pixelated}
+#divider{position:absolute;top:0;height:100%;width:2px;background:white;pointer-events:none}
+#divider:after{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);content:"◀ ▶";font-size:11px;white-space:nowrap;line-height:34px;background:white;border-radius:50%;width:34px;text-align:center}
+#stamp,#stamp2{position:absolute;top:12px;background:#0e1c2ed9;padding:8px 11px;border-radius:6px;color:white;font-size:12px}
+#stamp{left:12px}#stamp2{right:12px}
+.legend{min-height:57px;padding:13px 18px;font-size:13px;justify-content:center;gap:10px}
+input{accent-color:var(--teal);width:min(55%,265px)}
+.ramp{background:linear-gradient(to right,#f9814f,#202d40,#16cbaf);width:45%;height:10px;border-radius:3px}
+.stats{align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:13px}
+.stats>div{flex:1}
+.stats strong{display:block;font-size:clamp(22px,2.1vw,30px);letter-spacing:-1px;line-height:1.3}
+.stats span{font-size:14px;color:#42586b;letter-spacing:0}
+.stats p{margin-bottom:6px}
+.stats div:nth-child(2){border-left:1px solid var(--line);padding-left:18px}
+#bar{margin:11px 0 9px;display:flex;border-radius:4px;overflow:hidden;gap:2px;height:9px;background:#eef1f4}
+#bar span{min-width:2px}
+.cat{font-size:13px;display:grid;align-items:center;grid-template-columns:10px 1fr 83px 63px;gap:9px;padding:7px 0;font-variant-numeric:tabular-nums}
+.cat i{height:10px;width:10px;border-radius:3px}
+.cat b,.cat span{text-align:right;font-weight:550}
+.cat span{color:var(--muted);font-weight:400}
+.cat.stable{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+#foot{margin-top:10px}
+details{margin:18px 0 28px}
+summary{color:var(--teal);font-weight:650;cursor:pointer}
+details p{margin-top:10px;overflow-wrap:anywhere}
+.info{border-left:4px solid #50c8ae}
+.info b{font-size:14px}
+.info p{margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.heading{flex-wrap:wrap}#scene{width:min(100%,570px)}.stats strong{font-size:28px}}
+@media(max-width:500px){.status{display:none}.cat{grid-template-columns:10px 1fr 62px 52px;font-size:12px;gap:6px}aside section{padding:14px}.tabs{gap:2px}button{padding:8px;font-size:12px}.legend{font-size:12px}.stats strong{font-size:23px}.brand small{font-size:13px}#stamp,#stamp2{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row"><div class="brand">
+<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M2 15l14 8 14-8M2 21l14 8 14-8" stroke="#39c6b1" stroke-width="3" fill="none"/><path d="M1 9l15-8 15 8-15 8z" fill="#67efd3"/></svg>
+GeoNex <small>Change report</small></div><div class="status">Sentinel-2 &nbsp; / &nbsp; Level-2A</div></div></header>
+<main class="wrap">
+<div class="heading row"><div><h1 id="dates"></h1><p id="location"></p></div><a id="export" download="areas.csv">Download CSV</a></div>
+<div class="grid">
+<section>
+<div class="tabs" id="tabs"></div>
+<div id="viewport">
+<div id="scene"><img id="image" alt="Selected satellite layer"><img id="top" alt=""><div id="divider" hidden></div></div>
+<div id="stamp"></div><div id="stamp2" hidden></div>
+</div>
+<div class="legend" id="adjust"><span id="caption"></span><input aria-label="Map adjustment" type="range" value="90" id="slider" min="0" max="100"><span id="value"></span></div>
+<div class="legend" id="scale" hidden><span>−0.40</span><span class="ramp"></span><span>+0.40</span></div>
+</section>
+<aside>
+<section><h2>Candidate change<select id="units" aria-label="Area unit"><option value="hectares">ha</option><option value="km2">km²</option><option value="m2">m²</option><option value="acres">acres</option><option value="pixels">pixels</option></select></h2>
+<div class="stats"><div><p>Area flagged</p><strong id="total"></strong></div><div><p>Share of valid area</p><strong id="percent"></strong></div></div>
+<p id="valid"></p>
+<div id="bar"></div>
+<div id="cats"></div>
+<p id="foot"></p></section>
+<section class="info"><b id="noteTitle">Reading the map</b><p id="note"></p></section>
+</aside>
+</div>
+<details><summary>Methods, sources and limits</summary>
+<p id="sources"></p><p id="settings"></p><p id="quality"></p>
+<p>Each pixel receives a single label. Water transitions take priority when supported by NDWI or the scene classification layer (SCL). Contradictory water labels, unsupported transitions and overlapping vegetation and built-up signals are uncertain. Appearance-only and uncertain signals count toward the flagged total. A patch below the size threshold counts as no detected change.</p>
+<p>Verify stable landmarks in the Phase 3 alignment image. Haze, shadows, seasonal growth, bare ground and small registration errors can mimic changes. These are candidate signals. No independent validation has been applied.</p>
+</details>
+</main>
+<script>
+const {stats:s,images}={"stats": {"version": "4.0", "run_id": "run_607be190116b", "source": "pair_57bdf8a59416_b744ba76", "phase3": {"raw_pair": "pair_57bdf8a59416", "center": {"lat": 42.593161, "lon": -102.65625}, "bands": ["B04", "B03", "B02", "B08", "B11", "SCL"], "crs_wkt": "PROJCS[\"unknown\",GEOGCS[\"unknown\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",42.5931577137581],PARAMETER[\"longitude_of_center\",-102.656193238428],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]", "transform": [20.0, 0.0, -2569.9997207988913, 0.0, -20.0, 2570.02743917743], "shape": [257, 257], "pixel_m2": 400.0, "nodata": -9999.0, "footprint_pixels": 62493, "excluded_scl": [0, 1, 3, 8, 9, 10, 11], "resampling": "bilinear reflectance, nearest SCL and masks", "before": {"id": "S2B_13TFH_20240128_0_L2A", "datetime": "2024-01-28T17:52:06.583000Z", "usable_pixels": 29319, "calibration": {"red": {"scale": 0.0001, "offset": 0.0, "method": "offset already applied by provider"}, "green": {"scale": 0.0001, "offset": 0.0, "method": "offset already applied by provider"}, "blue": {"scale": 0.0001, "offset": 0.0, "method": "offset already applied by provider"}, "nir": {"scale": 0.0001, "offset": 0.0, "method": "offset already applied by provider"}, "swir16": {"scale": 0.0001, "offset": 0.0, "method": "offset already applied by provider"}}}, "after": {"id": "S2C_13TFH_20250127_0_L2A", "datetime": "2025-01-27T17:52:36.398000Z", "usable_pixels": 1113, "calibration": {"red": {"scale": 0.0001, "offset": 0.0, "method": "matching Collection 1 DN comparison", "reference": "S2C_T13TFH_20250127T175220_L2A", "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/13/T/FH/2025/1/S2C_T13TFH_20250127T175220_L2A/B04.tif", "reference_offset": -0.1, "reference_minus_raw": 1000, "samples": 250000, "agreement": 1.0}, "green": {"scale": 0.0001, "offset": 0.0, "method": "matching Collection 1 DN comparison", "reference": "S2C_T13TFH_20250127T175220_L2A", "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/13/T/FH/2025/1/S2C_T13TFH_20250127T175220_L2A/B03.tif", "reference_offset": -0.1, "reference_minus_raw": 1000, "samples": 250000, "agreement": 1.0}, "blue": {"scale": 0.0001, "offset": 0.0, "method": "matching Collection 1 DN comparison", "reference": "S2C_T13TFH_20250127T175220_L2A", "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/13/T/FH/2025/1/S2C_T13TFH_20250127T175220_L2A/B02.tif", "reference_offset": -0.1, "reference_minus_raw": 1000, "samples": 250000, "agreement": 1.0}, "nir": {"scale": 0.0001, "offset": 0.0, "method": "matching Collection 1 DN comparison", "reference": "S2C_T13TFH_20250127T175220_L2A", "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/13/T/FH/2025/1/S2C_T13TFH_20250127T175220_L2A/B08.tif", "reference_offset": -0.1, "reference_minus_raw": 1000, "samples": 250000, "agreement": 1.0}, "swir16": {"scale": 0.0001, "offset": 0.0, "method": "matching Collection 1 DN comparison", "reference": "S2C_T13TFH_20250127T175220_L2A", "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/13/T/FH/2025/1/S2C_T13TFH_20250127T175220_L2A/B11.tif", "reference_offset": -0.1, "reference_minus_raw": 1000, "samples": 62500, "agreement": 1.0}}}, "covered_pixels": 62493, "valid_pixels": 43, "valid_fraction": 0.0006880770646312387, "valid_hectares": 1.72, "registration": "Shared projected grid. Check stable landmarks in alignment.png."}, "settings": {"ndvi": 0.2, "mndwi": 0.15, "ndbi": 0.2, "rgb": 0.15, "ssim": 0.8, "min_pixels": 4}, "pixel_m2": 400.0, "valid": {"pixels": 43, "percent_valid": 100.0, "m2": 17200.0, "hectares": 1.72, "km2": 0.0172, "acres": 4.2502125612352435}, "changed": {"pixels": 43, "percent_valid": 100.0, "m2": 17200.0, "hectares": 1.72, "km2": 0.0172, "acres": 4.2502125612352435}, "unchanged": {"pixels": 0, "percent_valid": 0.0, "m2": 0.0, "hectares": 0.0, "km2": 0.0, "acres": 0.0}, "excluded_grid_pixels": 66006, "categories": [{"code": 0, "category": "No change detected", "color": "#8495a6", "pixels": 0, "percent_valid": 0.0, "m2": 0.0, "hectares": 0.0, "km2": 0.0, "acres": 0.0}, {"code": 1, "category": "Water loss", "color": "#fa834c", "pixels": 0, "percent_valid": 0.0, "m2": 0.0, "hectares": 0.0, "km2": 0.0, "acres": 0.0}, {"code": 2, "category": "Water gain", "color": "#34a6ff", "pixels": 0, "percent_valid": 0.0, "m2": 0.0, "hectares": 0.0, "km2": 0.0, "acres": 0.0}, {"code": 3, "category": "Vegetation loss", "color": "#ff4f72", "pixels": 0, "percent_valid": 0.0, "m2": 0.0, "hectares": 0.0, "km2": 0.0, "acres": 0.0}, {"code": 4, "category": "Vegetation gain", "color": "#2cdd91", "pixels": 0, "percent_valid": 0.0, "m2": 0.0, "hectares": 0.0, "km2": 0.0, "acres": 0.0}, {"code": 5, "category": "Possible built-up gain", "color": "#b887ff", "pixels": 0, "percent_valid": 0.0, "m2": 0.0, "hectares": 0.0, "km2": 0.0, "acres": 0.0}, {"code": 6, "category": "Appearance only", "color": "#f8ce49", "pixels": 0, "percent_valid": 0.0, "m2": 0.0, "hectares": 0.0, "km2": 0.0, "acres": 0.0}, {"code": 7, "category": "Uncertain", "color": "#f08beb", "pixels": 43, "percent_valid": 100.0, "m2": 17200.0, "hectares": 1.72, "km2": 0.0172, "acres": 4.2502125612352435}], "same_image_changed_pixels": 0, "removed_pixels": 0, "undefined_delta_pixels": {"NDVI": 0, "NDWI": 0, "MNDWI": 0, "NDBI": 0}, "notes": ["Candidates require independent validation. No accuracy estimate is available.", "MNDWI transitions require support from NDWI or scene classification (SCL). Disagreements are uncertain.", "Changed area includes appearance-only and uncertain signals. Small groups are suppressed.", "A missing index value cannot trigger its rule. Other available evidence may still apply."]}, "images": {"before": "iVBORw0KGgoAAAANSUhEUgAAAQEAAAEBCAIAAAD3joeqAAADpklEQVR4nO3aPYpbVxiA4XMkw5RTz5ICIUUKFybB3kQgaWxSDEybJdgEL8Dg2BtzfkjuPcFrGDGSeJ8HtTp8zct37pXmze3dgLDDuQeAM9MAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeoe1cDrl9+ebhI4j2eP+fI+jm9efb/WNtf69d2H000FV7IH1r6v4xjzMI7HN6++e/2jtUBsD4zD3Nc+x1xr3/d929bJ5oKr2AP3bz/MNfZ97WuueXx4//F0g8GVvBea47gOY8z19QO5u9AYxznWWPu2HYYGuErz5vbu8af8/MM3h68PyPPh/edTTAXX9hvZw++ftv2w1jzJaXB9ewCul/9KUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcBntT9T88ffnkxLsmzcw9Ayxrbn1/+GpfEHuBpbYcxjuOSaIAn9e8/f6+5jUviLsST+m9u97/9MS7JvLm9O/cMcE7uQtRpgDoNUKcB6jRAnQao0wB1GmDE/Q8F9FEITEwzqwAAAABJRU5ErkJggg==", "after": "iVBORw0KGgoAAAANSUhEUgAAAQEAAAEBCAIAAAD3joeqAAADwUlEQVR4nO3YS4pcZQCG4b+q6xaitIKKTYhzxw4EwYkuIuDAXbgIh+7AmZAVOJVAgjOXIAhZgBZNdbV2SeISqqiL7/NQ03P4Buetc5ksr28GhE1PPQBOTAPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNurgdcvnh9uCZzGbK+DZ7P1bz9vt5v1+s9Pvvr2cKvgYhqYzq7fnW1Xs8Xi9cvnu392T758drhtcPYNTKdXD3+tp9PJ5OFhsptcXXm74PJMltc3+xy/+f3VWC3H7e24u1t9+vXhhsGR7P3Pvb0b8/lYLMZ77x9mEVzQs9BbD2OzefOb738quMBnof9s/vh17HZjMV99/NkhVsHxHOYtdvX08zF2Y/XOQc4Gl3cfgMvlayZ1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GuCoXv30wy8/fj/OiQY4qg8/+OjR4+U4JxrgqOaLq/u7+3FONMBR3d6uJ2d20Z3ZHP7v7v/efvHNd+OcTJbXN6feAKfkPkCdBqjTAHUaoE4D1GmAOg1QpwFG3L+Alz4k1QclRgAAAABJRU5ErkJggg==", "overlay": "iVBORw0KGgoAAAANSUhEUgAAAQEAAAEBCAYAAAB47BD9AAABcElEQVR4nO3YsQ2AMAwEQMMENIzKFIxKwwYgOiSoUCxAvpNSJ01eb0cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOnWednybwFa6SI5BIZpbH4H0E4fyY5Q0A6gcAgAxULgrv4bCeC7NAEoTghAcamb+/NC0EgABZuAjw8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcLHOy3ac+LH+7QcA7xICUJwQAICn/r4PAAAAAAAAAAAAoo4dYH0eRONOaXwAAAAASUVORK5CYII=", "NDVI": "iVBORw0KGgoAAAANSUhEUgAAAQEAAAEBCAIAAAD3joeqAAADmUlEQVR4nO3YMYoUQRiA0aqZlXVB3HivoCaCGngEU2/gCcSDeAIxNzLyCBosiMnqNQQDQVynZc8ww8wO33tRJ138QX9dXT1Pzy8GhK0OPQAcmAao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNULdVAy+fPNzdJHAYJ9vc/HezvHj84Hoz7qzGp28/djcVHEkDY4yz9dysljnnyycPN8vy8asSKDWwnuNkNU7mvPmomuN07XTB8dnqqf349cd6jrvruZ43G8K7z1e7Gwz2ZNs39/VmjDmWMf4tO5oIjus88Hez/Pl3c/H7WgQcpXl6frH9Kq+eP/p9vSxjfLj8voupYH92c4p9/+Xq3p15tt7JYnCE+wAcL38zqdMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAe/XrzbOfr5+O20QD7Nt6NcdtogHqNECdBti3+28vx20yT88vDj0DHJJ9gDoNUKcB6jRAnQao0wB1GqBOA4y4/3FDMwioILBPAAAAAElFTkSuQmCC", "NDWI": "iVBORw0KGgoAAAANSUhEUgAAAQEAAAEBCAIAAAD3joeqAAADo0lEQVR4nO3av2qTUQCH4fOlSSNFrEI79JIEF3ETnN28BkdvQUHBRalu3pZZ3JTaRtRLSMgf3uchaw6/5eV8H8m0PL8aEDbb9wDYMw1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoG6jBi6fP93eEtiP+Ubf/nlz+ezJ+H03Tuffv37b2ig4mgbmszFN4/TvIRcvno3ZbPXx69amwXG8D/y+HSf/SpimsdysKDi6Br5/+bY+W67P7q1P52MxX737vL1hcCT3wLRej/+f29stTYKd2vTpZT2bxq+bv49Ds2lLk2CnpuX51eanXLx8Pu7W4+5u9f56G6vg2H4jW739NBYnY7nYymlwfPcAHC//laBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA+zUw+s3Dz+8Hodkvu8BtKwfnI1H98chcQ+wW4v5+HkzDokG2LnFyTgkGmDXfjx+NQ7JtDy/2vcG2Cf3AHUaoE4D1GmAOg1QpwHqNECdBhhxfwB0jTK9RJIXFAAAAABJRU5ErkJggg==", "MNDWI": "iVBORw0KGgoAAAANSUhEUgAAAQEAAAEBCAIAAAD3joeqAAADDUlEQVR4nO3Ysa2DQBQAQfiyRHgx/bgaF0Q1NOUOnDn4KZYx2pkc9JLVu7t5GesEYX9nDwAn0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6g41MPbtc5PAOW4Hv39n8Lw/PjEPXPYsNPbNWuCK3AeoO9TAv/OP4xBXZA9QpwHq5mWsx//idYj6HnAToL4H4LrcB6jTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAHUaoE4D1GmAOg1QpwHqNECdBqjTAF819m3s2/RLNECdBqjTAHUa4Nue98f0S+ZlrGfPAGeyB6jTAHUaoE4D1GmAOg1QpwHqNMAU9wJB9xYeGsVHDwAAAABJRU5ErkJggg==", "NDBI": "iVBORw0KGgoAAAANSUhEUgAAAQEAAAEBCAIAAAD3joeqAAADfElEQVR4nO3XMYoTYRiA4Zl11zRqYLtU2q5goxBsvYkWXmAPYmfraQRFtLFQvITgVitoRmQ724Rk4vs8hDDNhK/433wz42K5GiDs5NADwIFpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1GqBOA9RpgDoNUKcB6jRAnQao0wB1WzXw+eWT3U0Ch3G6zc3375xcXa6nafr2Y7N+82l3U8GR7IFxHG++zxfj2+eP37+wFqi+D5yMfz9nXi44QuNiudrm/qvL9c3F95+bB68/7mgq2J+d/XWfL2wBjpKDS922z0L/PBHde/Vh+1+D49sDjj71PQDHy/sAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRqgTgPUaYA6DVCnAeo0QJ0GqNMAdRpgr549unj68GKYk9NDD0DL3bNxM0zDnNgD7NXtW+Pcztzc5uE/d/1ruv49zIoG2KtpGN59+TrMybhYrg49AxySPUCdBqjTAHUaoE4D1GmAOg1QpwGGuD9NMiZ9C2kEbQAAAABJRU5ErkJggg=="}};
+const $=id=>document.getElementById(id), r=s.phase3;
+const number=(v,n=2)=>v.toLocaleString("en-US",{maximumFractionDigits:n});
+const date=side=>new Date(r[side].datetime).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const src=name=>"data:image/png;base64,"+images[name];
+$("dates").textContent=date("before")+" → "+date("after");
+$("location").textContent=r.center.lat.toFixed(5)+"°, "+r.center.lon.toFixed(5)+"°   ·   "+Math.sqrt(s.pixel_m2).toFixed(0)+" m grid   ·   "+number(r.valid_fraction*100)+"% usable coverage";
+$("percent").textContent=number(s.changed.percent_valid,3)+"%";
+$("sources").textContent="Modified Copernicus Sentinel-2 data via Earth Search. "+r.before.id+" and "+r.after.id+". Analysis "+s.run_id+".";
+const cfg=s.settings;
+$("settings").textContent="Thresholds · NDVI change > "+cfg.ndvi+" with higher NDVI > 0.30. MNDWI crosses zero with change > "+cfg.mndwi+". NDBI rise > "+cfg.ndbi+" with positive later NDBI and later NDVI < 0.30. Persistent water is excluded from vegetation and built-up candidates. Other appearance requires normalized RGB difference > "+cfg.rgb+" and 7 × 7 SSIM < "+cfg.ssim+".";
+$("quality").textContent=number(s.valid.pixels)+" valid pixels on the common equal-area grid. "+number(s.removed_pixels)+" pixels removed by the small-patch filter. Same-image check passed with zero detections. This checks consistency only.";
+const list=s.categories.slice(1).sort((a,b)=>b.pixels-a.pixels);
+function updateUnits(){
+ const key=$("units").value, unit=$("units").selectedOptions[0].textContent;
+ const fmt=c=>number(c[key],key==="km2"?4:2);
+ $("total").innerHTML=fmt(s.changed)+" <span>"+unit+"</span>";
+ $("valid").textContent=fmt(s.valid)+" "+unit+" analysed · Category shares use all valid pixels";
+ $("bar").innerHTML=list.filter(c=>c.pixels).map(c=>'<span style="flex:'+c.pixels+';background:'+c.color+'"></span>').join("");
+ $("cats").innerHTML=[...list,s.categories[0]].map(c=>'<div class="cat '+(c.code?"":"stable")+'"><i style="background:'+c.color+'"></i>'+c.category+'<b>'+fmt(c)+'</b><span>'+number(c.percent_valid,3)+'%</span></div>').join("");
+ $("foot").textContent="Minimum patch size · "+cfg.min_pixels+" connected pixels ("+number(cfg.min_pixels*s.pixel_m2/10000,4)+" ha)";
+}
+$("units").onchange=updateUnits;
+updateUnits();
+const header=Object.keys(s.categories[0]);
+const csv=[header.join(","),...s.categories.map(c=>header.map(k=>c[k]).join(","))].join("\r\n");
+$("export").href="data:text/csv;charset=utf-8,"+encodeURIComponent(csv);
+const notes={
+ Changes:"Colours mark candidates on the later image. The total includes uncertain and appearance-only pixels. The bar shows the mix of flagged categories. Check the original dates before interpreting a patch. Cloud and missing pixels are excluded.",
+ Compare:"Drag the slider to compare the two dates. Check that stable roads, bridges and buildings line up. Differences in light or season can shift colours.",
+ NDVI:"Vegetation greenness from near-infrared and red reflectance. A drop can reflect seasonal growth, stress, harvesting or removal.",
+ NDWI:"Water evidence from green and near-infrared reflectance. Use this as a second check on MNDWI transitions.",
+ MNDWI:"Water evidence from green and shortwave infrared reflectance. Transitions across zero need support from NDWI or the scene classification layer.",
+ NDBI:"Built-up evidence from shortwave and near-infrared reflectance. Dry bare soil can create a similar increase."
+};
+let layer="Changes";
+const sliders={Compare:50,Changes:90};
+function adjust(){
+ const v=+$("slider").value;
+ sliders[layer]=v;
+ $("value").textContent=v+"%";
+ $("top").style.opacity=layer==="Compare"?1:v/100;
+ $("top").style.clipPath=layer==="Compare"?"inset(0 "+(100-v)+"% 0 0)":"none";
+ $("divider").style.left=v+"%";
+}
+function select(name){
+ layer=name;
+ const compare=name==="Compare", index=!(name in sliders);
+ for(const b of $("tabs").children)b.classList.toggle("active",b.textContent===name);
+ $("image").src=src(index?name:"after");
+ $("top").hidden=index;
+ $("stamp").textContent=index?name+" · After − before":compare?date("before"):"Detected changes";
+ $("stamp2").hidden=!compare; $("stamp2").textContent=date("after");
+ $("divider").hidden=!compare;$("scale").hidden=!index;$("adjust").hidden=index;
+ if(!index){
+  $("top").src=src(compare?"before":"overlay");
+  $("caption").textContent=compare?"Split position":"Layer opacity";
+  $("slider").value=sliders[name];adjust();
+ }
+ $("noteTitle").textContent=index?name+" difference":"Reading the map";
+ $("note").textContent=notes[name]+(index?" Orange shows a decrease and teal shows an increase. Colours saturate at ±0.40. Missing or undefined values are black.":"");
+}
+for(const name of Object.keys(notes)){
+ const b=document.createElement("button");b.textContent=name;b.onclick=()=>select(name);$("tabs").append(b);
+}
+$("slider").oninput=adjust;
+select("Changes");
+</script>
+</body></html>

@@ -1,0 +1,283 @@
+{
+  "version": "4.0",
+  "run_id": "run_748dded03485",
+  "source": "pair_dc7e78c7432a_510017e8",
+  "phase3": {
+    "raw_pair": "pair_dc7e78c7432a",
+    "center": {
+      "lat": 15.163192,
+      "lon": 78.800046
+    },
+    "bands": [
+      "B04",
+      "B03",
+      "B02",
+      "B08",
+      "B11",
+      "SCL"
+    ],
+    "crs_wkt": "PROJCS[\"unknown\",GEOGCS[\"unknown\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",15.1631620193712],PARAMETER[\"longitude_of_center\",78.8000615182778],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "transform": [
+      20.0,
+      0.0,
+      -2530.0001914101667,
+      0.0,
+      -20.0,
+      2530.0354340939484
+    ],
+    "shape": [
+      253,
+      253
+    ],
+    "pixel_m2": 400.0,
+    "nodata": -9999.0,
+    "footprint_pixels": 62455,
+    "excluded_scl": [
+      0,
+      1,
+      3,
+      8,
+      9,
+      10,
+      11
+    ],
+    "resampling": "bilinear reflectance, nearest SCL and masks",
+    "before": {
+      "id": "S2A_44PKB_20200627_0_L2A",
+      "datetime": "2020-06-27T05:24:51.507000Z",
+      "usable_pixels": 15095,
+      "calibration": {
+        "red": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "zero product offset"
+        },
+        "green": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "zero product offset"
+        },
+        "blue": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "zero product offset"
+        },
+        "nir": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "zero product offset"
+        },
+        "swir16": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "zero product offset"
+        }
+      }
+    },
+    "after": {
+      "id": "S2C_44PKB_20250122_0_L2A",
+      "datetime": "2025-01-22T05:25:14.695000Z",
+      "usable_pixels": 62455,
+      "calibration": {
+        "red": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "matching Collection 1 DN comparison",
+          "reference": "S2C_T44PKB_20250122T051918_L2A",
+          "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/44/P/KB/2025/1/S2C_T44PKB_20250122T051918_L2A/B04.tif",
+          "reference_offset": -0.1,
+          "reference_minus_raw": 1000,
+          "samples": 250000,
+          "agreement": 1.0
+        },
+        "green": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "matching Collection 1 DN comparison",
+          "reference": "S2C_T44PKB_20250122T051918_L2A",
+          "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/44/P/KB/2025/1/S2C_T44PKB_20250122T051918_L2A/B03.tif",
+          "reference_offset": -0.1,
+          "reference_minus_raw": 1000,
+          "samples": 250000,
+          "agreement": 1.0
+        },
+        "blue": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "matching Collection 1 DN comparison",
+          "reference": "S2C_T44PKB_20250122T051918_L2A",
+          "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/44/P/KB/2025/1/S2C_T44PKB_20250122T051918_L2A/B02.tif",
+          "reference_offset": -0.1,
+          "reference_minus_raw": 1000,
+          "samples": 250000,
+          "agreement": 1.0
+        },
+        "nir": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "matching Collection 1 DN comparison",
+          "reference": "S2C_T44PKB_20250122T051918_L2A",
+          "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/44/P/KB/2025/1/S2C_T44PKB_20250122T051918_L2A/B08.tif",
+          "reference_offset": -0.1,
+          "reference_minus_raw": 1000,
+          "samples": 250000,
+          "agreement": 1.0
+        },
+        "swir16": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "matching Collection 1 DN comparison",
+          "reference": "S2C_T44PKB_20250122T051918_L2A",
+          "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/44/P/KB/2025/1/S2C_T44PKB_20250122T051918_L2A/B11.tif",
+          "reference_offset": -0.1,
+          "reference_minus_raw": 1000,
+          "samples": 62500,
+          "agreement": 1.0
+        }
+      }
+    },
+    "covered_pixels": 62455,
+    "valid_pixels": 15095,
+    "valid_fraction": 0.2416940196941798,
+    "valid_hectares": 603.8,
+    "registration": "Shared projected grid. Check stable landmarks in alignment.png."
+  },
+  "settings": {
+    "ndvi": 0.2,
+    "mndwi": 0.15,
+    "ndbi": 0.2,
+    "rgb": 0.15,
+    "ssim": 0.8,
+    "min_pixels": 4
+  },
+  "pixel_m2": 400.0,
+  "valid": {
+    "pixels": 15095,
+    "percent_valid": 100.0,
+    "m2": 6038000.0,
+    "hectares": 603.8,
+    "km2": 6.038,
+    "acres": 1492.0222932987442
+  },
+  "changed": {
+    "pixels": 14692,
+    "percent_valid": 97.33024180192116,
+    "m2": 5876800.0,
+    "hectares": 587.68,
+    "km2": 5.8768,
+    "acres": 1452.1889058062372
+  },
+  "unchanged": {
+    "pixels": 403,
+    "percent_valid": 2.669758198078834,
+    "m2": 161200.0,
+    "hectares": 16.12,
+    "km2": 0.1612,
+    "acres": 39.83338749250705
+  },
+  "excluded_grid_pixels": 48914,
+  "categories": [
+    {
+      "code": 0,
+      "category": "No change detected",
+      "color": "#8495a6",
+      "pixels": 403,
+      "percent_valid": 2.669758198078834,
+      "m2": 161200.0,
+      "hectares": 16.12,
+      "km2": 0.1612,
+      "acres": 39.83338749250705
+    },
+    {
+      "code": 1,
+      "category": "Water loss",
+      "color": "#fa834c",
+      "pixels": 0,
+      "percent_valid": 0.0,
+      "m2": 0.0,
+      "hectares": 0.0,
+      "km2": 0.0,
+      "acres": 0.0
+    },
+    {
+      "code": 2,
+      "category": "Water gain",
+      "color": "#34a6ff",
+      "pixels": 0,
+      "percent_valid": 0.0,
+      "m2": 0.0,
+      "hectares": 0.0,
+      "km2": 0.0,
+      "acres": 0.0
+    },
+    {
+      "code": 3,
+      "category": "Vegetation loss",
+      "color": "#ff4f72",
+      "pixels": 0,
+      "percent_valid": 0.0,
+      "m2": 0.0,
+      "hectares": 0.0,
+      "km2": 0.0,
+      "acres": 0.0
+    },
+    {
+      "code": 4,
+      "category": "Vegetation gain",
+      "color": "#2cdd91",
+      "pixels": 5888,
+      "percent_valid": 39.00629347466048,
+      "m2": 2355200.0,
+      "hectares": 235.52,
+      "km2": 2.3552,
+      "acres": 581.9825944314678
+    },
+    {
+      "code": 5,
+      "category": "Possible built-up gain",
+      "color": "#b887ff",
+      "pixels": 0,
+      "percent_valid": 0.0,
+      "m2": 0.0,
+      "hectares": 0.0,
+      "km2": 0.0,
+      "acres": 0.0
+    },
+    {
+      "code": 6,
+      "category": "Appearance only",
+      "color": "#f8ce49",
+      "pixels": 3344,
+      "percent_valid": 22.153030804902286,
+      "m2": 1337600.0,
+      "hectares": 133.76,
+      "km2": 1.3376,
+      "acres": 330.5281582504804
+    },
+    {
+      "code": 7,
+      "category": "Uncertain",
+      "color": "#f08beb",
+      "pixels": 5460,
+      "percent_valid": 36.170917522358394,
+      "m2": 2184000.0,
+      "hectares": 218.4,
+      "km2": 2.184,
+      "acres": 539.6781531242891
+    }
+  ],
+  "same_image_changed_pixels": 0,
+  "removed_pixels": 380,
+  "undefined_delta_pixels": {
+    "NDVI": 0,
+    "NDWI": 0,
+    "MNDWI": 0,
+    "NDBI": 0
+  },
+  "notes": [
+    "Candidates require independent validation. No accuracy estimate is available.",
+    "MNDWI transitions require support from NDWI or scene classification (SCL). Disagreements are uncertain.",
+    "Changed area includes appearance-only and uncertain signals. Small groups are suppressed.",
+    "A missing index value cannot trigger its rule. Other available evidence may still apply."
+  ]
+}

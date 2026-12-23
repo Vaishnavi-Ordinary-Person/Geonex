@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GeoNex · Environmental report</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="reports.css" />
+    <script defer src="/vendor/icons.js"></script>
+    <script defer src="reports.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 34 34" width="32" height="32">
+          <path
+            d="M2 22l15 8 15-8M2 16l15 8 15-8"
+            fill="none"
+            stroke="#37cfbc"
+            stroke-width="3"
+          />
+          <path d="M1 10L17 1l16 9-16 9z" fill="#53ebca" />
+          <path d="M8 10l9-5 9 5-9-2z" fill="#0b1827" /></svg
+        >GeoNex
+      </div>
+      <span class="context">Environmental reports</span>
+      <select id="runs" hidden aria-label="Choose a saved analysis"></select>
+      <a id="dashboard" href="../"><i data-lucide="arrow-left"></i>Dashboard</a>
+    </header>
+    <div id="loading" role="status">Reading saved observations…</div>
+    <main id="view" hidden>
+      <section id="mast">
+        <div>
+          <div class="kicker" id="scene"></div>
+          <h1>Satellite change report</h1>
+          <div id="location"></div>
+        </div>
+        <div class="right">
+          <button id="pdf" class="primary">
+            <i data-lucide="download"></i
+            ><span id="downloadText">Download PDF</span></button
+          ><small>3 pages · Images and measurements</small>
+        </div>
+      </section>
+      <div id="error" role="alert" class="notice" hidden></div>
+      <div id="warning" class="notice" hidden></div>
+      <section class="stats">
+        <div>
+          <span>Flagged area</span><b id="flag"></b><small id="share"></small>
+        </div>
+        <div>
+          <span>Usable coverage</span><b id="usable"></b
+          ><small id="valid"></small>
+        </div>
+        <div>
+          <span>Impact score</span><b id="score"></b><small id="band"></small>
+        </div>
+        <div>
+          <span>Reference labels</span><b id="labels"></b
+          ><small id="accuracy"></small>
+        </div>
+      </section>
+      <div class="layout">
+        <div class="column">
+          <section class="paper">
+            <div class="head">
+              <h2>Satellite evidence</h2>
+              <div class="switch">
+                <button id="pair" aria-pressed="true">Before &amp; after</button
+                ><button id="changes" aria-pressed="false">Change map</button>
+              </div>
+            </div>
+            <div class="strip" id="pictures">
+              <figure>
+                <img id="before" alt="Earlier observation" />
+                <figcaption id="early"></figcaption>
+              </figure>
+              <figure>
+                <img id="after" alt="Later observation" />
+                <figcaption id="late"></figcaption>
+              </figure>
+            </div>
+            <div id="map" hidden>
+              <img
+                id="change"
+                alt="Classified changes overlaid on the later image"
+              />
+              <div id="legend"></div>
+            </div>
+            <div class="caption">
+              <span id="grid"></span
+              ><a id="png" download
+                ><i data-lucide="download"></i>Change map PNG</a
+              >
+            </div>
+          </section>
+          <section class="paper">
+            <div class="head">
+              <h2 id="focusTitle">Hotspot evidence</h2>
+              <a id="inspect"
+                >Explore impact<i data-lucide="arrow-up-right"></i
+              ></a>
+            </div>
+            <h3 id="patch"></h3>
+            <p id="signal"></p>
+            <div class="check">
+              <b>What to verify</b>
+              <p id="check"></p>
+            </div>
+          </section>
+        </div>
+        <div class="column">
+          <section class="paper">
+            <div class="head">
+              <h2>Findings</h2>
+              <span class="source"
+                ><i data-lucide="database"></i>Saved analysis</span
+              >
+            </div>
+            <p class="lead" id="summary"></p>
+            <div id="bar"></div>
+            <div id="areas"></div>
+          </section>
+          <section class="paper">
+            <h2>Questions about this run</h2>
+            <p class="muted">
+              Answers use local measurements and detection rules.
+            </p>
+            <div id="questions"></div>
+          </section>
+        </div>
+      </div>
+      <section id="links">
+        <a id="validation"><i data-lucide="shield-check"></i>Review labels</a>
+        <a id="original"
+          ><i data-lucide="file-text"></i>Original interactive report</a
+        >
+        <a id="facts" download
+          ><i data-lucide="download"></i>Report data JSON</a
+        >
+      </section>
+    </main>
+  </body>
+</html>

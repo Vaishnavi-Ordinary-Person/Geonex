@@ -1,0 +1,253 @@
+{
+  "version": "4.0",
+  "run_id": "run_a5761890b578",
+  "source": "pair_5f930d3fde20_b4b3e571",
+  "phase3": {
+    "raw_pair": "pair_5f930d3fde20",
+    "center": {
+      "lat": 9.851095,
+      "lon": 78.211582
+    },
+    "bands": [
+      "B04",
+      "B03",
+      "B02",
+      "B08",
+      "B11",
+      "SCL"
+    ],
+    "crs_wkt": "PROJCS[\"unknown\",GEOGCS[\"unknown\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",9.85109813792749],PARAMETER[\"longitude_of_center\",78.2115007847323],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "transform": [
+      20.0,
+      0.0,
+      -2530.000146156511,
+      0.0,
+      -20.0,
+      2530.0536642854045
+    ],
+    "shape": [
+      253,
+      253
+    ],
+    "pixel_m2": 400.0,
+    "nodata": -9999.0,
+    "footprint_pixels": 62320,
+    "excluded_scl": [
+      0,
+      1,
+      3,
+      8,
+      9,
+      10,
+      11
+    ],
+    "resampling": "bilinear reflectance, nearest SCL and masks",
+    "before": {
+      "id": "S2B_43PHL_20180723_0_L2A",
+      "datetime": "2018-07-23T05:19:17.265000Z",
+      "usable_pixels": 62222,
+      "calibration": {
+        "red": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "zero product offset"
+        },
+        "green": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "zero product offset"
+        },
+        "blue": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "zero product offset"
+        },
+        "nir": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "zero product offset"
+        },
+        "swir16": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "zero product offset"
+        }
+      }
+    },
+    "after": {
+      "id": "S2B_43PHL_20250117_0_L2A",
+      "datetime": "2025-01-17T05:26:13.150000Z",
+      "usable_pixels": 41152,
+      "calibration": {
+        "red": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "offset already applied by provider"
+        },
+        "green": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "offset already applied by provider"
+        },
+        "blue": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "offset already applied by provider"
+        },
+        "nir": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "offset already applied by provider"
+        },
+        "swir16": {
+          "scale": 0.0001,
+          "offset": 0.0,
+          "method": "offset already applied by provider"
+        }
+      }
+    },
+    "covered_pixels": 62320,
+    "valid_pixels": 41108,
+    "valid_fraction": 0.6596277278562259,
+    "valid_hectares": 1644.32,
+    "registration": "Shared projected grid. Check stable landmarks in alignment.png."
+  },
+  "settings": {
+    "ndvi": 0.2,
+    "mndwi": 0.15,
+    "ndbi": 0.2,
+    "rgb": 0.15,
+    "ssim": 0.8,
+    "min_pixels": 4
+  },
+  "pixel_m2": 400.0,
+  "valid": {
+    "pixels": 41108,
+    "percent_valid": 100.0,
+    "m2": 16443200.0,
+    "hectares": 1644.32,
+    "km2": 16.4432,
+    "acres": 4063.203208540893
+  },
+  "changed": {
+    "pixels": 16632,
+    "percent_valid": 40.45927799941617,
+    "m2": 6652800.0,
+    "hectares": 665.28,
+    "km2": 6.6528,
+    "acres": 1643.9426818247575
+  },
+  "unchanged": {
+    "pixels": 24476,
+    "percent_valid": 59.54072200058383,
+    "m2": 9790400.0,
+    "hectares": 979.04,
+    "km2": 9.7904,
+    "acres": 2419.2605267161357
+  },
+  "excluded_grid_pixels": 22901,
+  "categories": [
+    {
+      "code": 0,
+      "category": "No change detected",
+      "color": "#8495a6",
+      "pixels": 24476,
+      "percent_valid": 59.54072200058383,
+      "m2": 9790400.0,
+      "hectares": 979.04,
+      "km2": 9.7904,
+      "acres": 2419.2605267161357
+    },
+    {
+      "code": 1,
+      "category": "Water loss",
+      "color": "#fa834c",
+      "pixels": 0,
+      "percent_valid": 0.0,
+      "m2": 0.0,
+      "hectares": 0.0,
+      "km2": 0.0,
+      "acres": 0.0
+    },
+    {
+      "code": 2,
+      "category": "Water gain",
+      "color": "#34a6ff",
+      "pixels": 310,
+      "percent_valid": 0.7541111219227401,
+      "m2": 124000.0,
+      "hectares": 12.4,
+      "km2": 0.124,
+      "acres": 30.6410673019285
+    },
+    {
+      "code": 3,
+      "category": "Vegetation loss",
+      "color": "#ff4f72",
+      "pixels": 852,
+      "percent_valid": 2.0725892770263696,
+      "m2": 340800.0,
+      "hectares": 34.08,
+      "km2": 0.3408,
+      "acres": 84.21351400400995
+    },
+    {
+      "code": 4,
+      "category": "Vegetation gain",
+      "color": "#2cdd91",
+      "pixels": 12179,
+      "percent_valid": 29.62683662547436,
+      "m2": 4871600.0,
+      "hectares": 487.16,
+      "km2": 4.8716,
+      "acres": 1203.7985763554427
+    },
+    {
+      "code": 5,
+      "category": "Possible built-up gain",
+      "color": "#b887ff",
+      "pixels": 7,
+      "percent_valid": 0.017028315656319938,
+      "m2": 2800.0,
+      "hectares": 0.28,
+      "km2": 0.0028,
+      "acres": 0.6918950681080629
+    },
+    {
+      "code": 6,
+      "category": "Appearance only",
+      "color": "#f8ce49",
+      "pixels": 1876,
+      "percent_valid": 4.563588595893743,
+      "m2": 750400.0,
+      "hectares": 75.04,
+      "km2": 0.7504,
+      "acres": 185.42787825296085
+    },
+    {
+      "code": 7,
+      "category": "Uncertain",
+      "color": "#f08beb",
+      "pixels": 1408,
+      "percent_valid": 3.425124063442639,
+      "m2": 563200.0,
+      "hectares": 56.32,
+      "km2": 0.5632,
+      "acres": 139.1697508423075
+    }
+  ],
+  "same_image_changed_pixels": 0,
+  "removed_pixels": 790,
+  "undefined_delta_pixels": {
+    "NDVI": 0,
+    "NDWI": 0,
+    "MNDWI": 0,
+    "NDBI": 0
+  },
+  "notes": [
+    "Candidates require independent validation. No accuracy estimate is available.",
+    "MNDWI transitions require support from NDWI or scene classification (SCL). Disagreements are uncertain.",
+    "Changed area includes appearance-only and uncertain signals. Small groups are suppressed.",
+    "A missing index value cannot trigger its rule. Other available evidence may still apply."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "center": {
+    "lat": 9.851095,
+    "lon": 78.211582
+  },
+  "crs": "EPSG:32643",
+  "side_m": 5000,
+  "west_south_east_north": [
+    849800,
+    1088140,
+    854800,
+    1093140
+  ],
+  "bands": {
+    "blue": [
+      "B02",
+      10
+    ],
+    "green": [
+      "B03",
+      10
+    ],
+    "red": [
+      "B04",
+      10
+    ],
+    "nir": [
+      "B08",
+      10
+    ],
+    "swir16": [
+      "B11",
+      20
+    ],
+    "scl": [
+      "SCL",
+      20
+    ]
+  },
+  "nodata": 0,
+  "values": "Original DN and SCL. No offsets applied by GeoNex.",
+  "screen": "All bands nonzero in the 20 m cell, SCL in 2,4,5,6,7.",
+  "before": {
+    "id": "S2B_43PHL_20180723_0_L2A",
+    "acquired_utc": "2018-07-23T05:19:17.265000Z",
+    "full_scene_cloud_pct": 2.028667,
+    "crop_covered_pct": 100.0,
+    "crop_screened_pct": 99.842,
+    "boa_offset_applied": false,
+    "processing_baseline": "00.01"
+  },
+  "after": {
+    "id": "S2B_43PHL_20250117_0_L2A",
+    "acquired_utc": "2025-01-17T05:26:13.150000Z",
+    "full_scene_cloud_pct": 26.248434,
+    "crop_covered_pct": 100.0,
+    "crop_screened_pct": 66.008,
+    "boa_offset_applied": true,
+    "processing_baseline": "05.11"
+  },
+  "both_covered_pct": 100.0,
+  "both_screened_pct": 65.938
+}

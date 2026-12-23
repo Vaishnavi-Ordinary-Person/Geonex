@@ -1,0 +1,140 @@
+{
+  "raw_pair": "pair_b6ed9c087556",
+  "center": {
+    "lat": 12.971873,
+    "lon": 77.561932
+  },
+  "bands": [
+    "B04",
+    "B03",
+    "B02",
+    "B08",
+    "B11",
+    "SCL"
+  ],
+  "crs_wkt": "PROJCS[\"unknown\",GEOGCS[\"unknown\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",12.9718654579747],PARAMETER[\"longitude_of_center\",77.5619825690165],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+  "transform": [
+    20.0,
+    0.0,
+    -2529.9999461684793,
+    0.0,
+    -20.0,
+    2530.0419945341355
+  ],
+  "shape": [
+    253,
+    253
+  ],
+  "pixel_m2": 400.0,
+  "nodata": -9999.0,
+  "footprint_pixels": 62416,
+  "excluded_scl": [
+    0,
+    1,
+    3,
+    8,
+    9,
+    10,
+    11
+  ],
+  "resampling": "bilinear reflectance, nearest SCL and masks",
+  "before": {
+    "id": "S2B_43PGQ_20240123_0_L2A",
+    "datetime": "2024-01-23T05:25:19.002000Z",
+    "usable_pixels": 62416,
+    "calibration": {
+      "red": {
+        "scale": 0.0001,
+        "offset": 0.0,
+        "method": "offset already applied by provider"
+      },
+      "green": {
+        "scale": 0.0001,
+        "offset": 0.0,
+        "method": "offset already applied by provider"
+      },
+      "blue": {
+        "scale": 0.0001,
+        "offset": 0.0,
+        "method": "offset already applied by provider"
+      },
+      "nir": {
+        "scale": 0.0001,
+        "offset": 0.0,
+        "method": "offset already applied by provider"
+      },
+      "swir16": {
+        "scale": 0.0001,
+        "offset": 0.0,
+        "method": "offset already applied by provider"
+      }
+    }
+  },
+  "after": {
+    "id": "S2C_43PGQ_20250122_0_L2A",
+    "datetime": "2025-01-22T05:25:48.408000Z",
+    "usable_pixels": 62416,
+    "calibration": {
+      "red": {
+        "scale": 0.0001,
+        "offset": 0.0,
+        "method": "matching Collection 1 DN comparison",
+        "reference": "S2C_T43PGQ_20250122T051918_L2A",
+        "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/43/P/GQ/2025/1/S2C_T43PGQ_20250122T051918_L2A/B04.tif",
+        "reference_offset": -0.1,
+        "reference_minus_raw": 1000,
+        "samples": 250000,
+        "agreement": 1.0
+      },
+      "green": {
+        "scale": 0.0001,
+        "offset": 0.0,
+        "method": "matching Collection 1 DN comparison",
+        "reference": "S2C_T43PGQ_20250122T051918_L2A",
+        "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/43/P/GQ/2025/1/S2C_T43PGQ_20250122T051918_L2A/B03.tif",
+        "reference_offset": -0.1,
+        "reference_minus_raw": 1000,
+        "samples": 250000,
+        "agreement": 1.0
+      },
+      "blue": {
+        "scale": 0.0001,
+        "offset": 0.0,
+        "method": "matching Collection 1 DN comparison",
+        "reference": "S2C_T43PGQ_20250122T051918_L2A",
+        "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/43/P/GQ/2025/1/S2C_T43PGQ_20250122T051918_L2A/B02.tif",
+        "reference_offset": -0.1,
+        "reference_minus_raw": 1000,
+        "samples": 250000,
+        "agreement": 1.0
+      },
+      "nir": {
+        "scale": 0.0001,
+        "offset": 0.0,
+        "method": "matching Collection 1 DN comparison",
+        "reference": "S2C_T43PGQ_20250122T051918_L2A",
+        "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/43/P/GQ/2025/1/S2C_T43PGQ_20250122T051918_L2A/B08.tif",
+        "reference_offset": -0.1,
+        "reference_minus_raw": 1000,
+        "samples": 250000,
+        "agreement": 1.0
+      },
+      "swir16": {
+        "scale": 0.0001,
+        "offset": 0.0,
+        "method": "matching Collection 1 DN comparison",
+        "reference": "S2C_T43PGQ_20250122T051918_L2A",
+        "reference_uri": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/43/P/GQ/2025/1/S2C_T43PGQ_20250122T051918_L2A/B11.tif",
+        "reference_offset": -0.1,
+        "reference_minus_raw": 1000,
+        "samples": 62500,
+        "agreement": 1.0
+      }
+    }
+  },
+  "covered_pixels": 62416,
+  "valid_pixels": 62416,
+  "valid_fraction": 1.0,
+  "valid_hectares": 2496.64,
+  "registration": "Shared projected grid. Check stable landmarks in alignment.png."
+}

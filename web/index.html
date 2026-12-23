@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoNex | Find satellite scenes</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui;color:#15293a;background:#f0f5f7}
+main{display:grid;grid-template-columns:minmax(350px,390px) 1fr;min-height:100dvh}
+aside{background:white;padding:24px;max-height:100dvh;overflow:auto}
+header{color:#08766b;font-size:17px;font-weight:750;letter-spacing:-.4px}
+small,p{font-size:13px;color:#516678}h1{font-size:24px;letter-spacing:-.6px;margin:17px 0 0}
+p{margin:7px 0 15px}form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:13px;font-weight:600;min-width:0}
+input,select,button{width:100%;font:inherit;border:1px solid #c2d1d8;border-radius:7px;padding:9px;color:inherit;background:white;margin-top:5px;min-width:0}
+button{background:#08766b;border:none;color:white;font-weight:650;grid-column:1/-1;cursor:pointer}
+button:hover{background:#075749}button:disabled{opacity:.5;cursor:wait}
+#map{height:100dvh}#status{display:block;padding:13px 0;font-size:14px}
+article{border-top:1px solid #dfe6ea;padding:12px 0}article p{margin:5px 0}
+a{color:#08766b}article a{font-size:13px;margin-right:14px}select{font-size:13px}
+@media(max-width:750px){main{display:flex;flex-direction:column}#map{order:-1;height:42dvh}aside{max-height:none;padding:17px}}
+</style>
+</head>
+<body>
+<main>
+<aside>
+<header>GeoNex &nbsp; / &nbsp; 01</header>
+<h1>Find satellite scenes</h1>
+<p>Click the map or enter coordinates. Choose two months to compare the same area. Matching the season helps reduce differences caused by weather and growth cycles.</p>
+<form id="search">
+  <label>Latitude<input id="lat" type="number" step="any" min="-85" max="85" required placeholder="12.9716"></label>
+  <label>Longitude<input id="lon" type="number" step="any" min="-180" max="180" required placeholder="77.5946"></label>
+  <label>Before<input id="before" type="month" value="2024-01" required></label>
+  <label>After<input id="after" type="month" value="2025-01" required></label>
+  <button id="find">Search Sentinel-2</button>
+</form>
+<output id="status" role="status">The map shows OpenStreetMap streets. Earth Search receives the coordinates and dates when you search.</output>
+<section id="results" hidden>
+  <label>Candidate pair on a shared tile<select id="pairs"></select></label>
+  <div id="scenes"></div>
+  <small>Cloud cover applies to each full scene. The outline is an approximate 5 km square. Only its center was queried. Check both images for local clouds and full coverage before analysis.</small>
+  <button id="save">Save pair.json</button>
+  <p>This file contains source metadata and band links. The imagery still needs to be downloaded.</p>
+</section>
+</aside>
+<div id="map" aria-label="Location picker"></div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="catalog.js"></script>
+<script>
+const el = id => document.getElementById(id);
+if (!window.L) el("status").textContent = "Leaflet did not load. Check internet access to unpkg.com.";
+const map = L.map("map",{worldCopyJump:true}).setView([19,30],2);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+const layer = L.layerGroup().addTo(map);
+let version = 0, selected;
+function clearResults(){
+  version++;
+  selected = null;
+  el("results").hidden = true;
+  el("find").disabled = false;
+  el("status").textContent = "Search to get observations for this selection.";
+  layer.clearLayers();
+}
+function draw(lat,lon){
+  layer.clearLayers();
+  const dy = 2.5/111.32, dx = dy/Math.cos(lat*Math.PI/180);
+  L.rectangle([[lat-dy,lon-dx],[lat+dy,lon+dx]],{color:"#005b65",weight:2}).addTo(layer);
+  L.circleMarker([lat,lon],{radius:6,color:"white",weight:2,fillColor:"#00766d",fillOpacity:1}).addTo(layer);
+}
+map.on("click",event=>{
+  const p = event.latlng.wrap();
+  clearResults();
+  el("lat").value = p.lat.toFixed(6);
+  el("lon").value = p.lng.toFixed(6);
+  draw(p.lat,p.lng);
+});
+el("search").oninput = clearResults;
+const bands = ["red","green","blue","nir","swir16","scl"];
+const cloud = item => item.properties["eo:cloud_cover"];
+const tile = item => item.properties["grid:code"];
+function usable(item){
+  return tile(item) && Number.isFinite(cloud(item)) &&
+    bands.every(name => item.assets[name]?.href?.startsWith("https://"));
+}
+function showScene(label,item){
+  const card = document.createElement("article");
+  const heading = document.createElement("b");
+  heading.textContent = label + " · " + item.properties.datetime.slice(0,10) + " UTC";
+  const line = document.createElement("p");
+  line.textContent = item.id + " · " + cloud(item).toFixed(3) + "% cloud";
+  card.append(heading,line);
+  for (const [title,url] of [
+    ["Source record",item.links.find(l=>l.rel==="self")?.href],
+    ["Scene thumbnail",item.assets.thumbnail?.href]
+  ]){
+    if(!url?.startsWith("https://")) continue;
+    const link = document.createElement("a");
+    link.textContent=title; link.href=url; link.target="_blank"; link.rel="noopener";
+    card.append(link);
+  }
+  el("scenes").append(card);
+}
+el("search").onsubmit = async event=>{
+  event.preventDefault();
+  clearResults();
+  const request = version;
+  const lat = +el("lat").value, lon = +el("lon").value;
+  const before = el("before").value, after = el("after").value;
+  if(before>=after){el("status").textContent="Choose a later month for After.";return;}
+  map.setView([lat,lon],12);
+  draw(lat,lon);
+  el("find").disabled = true;
+  el("status").textContent = "Searching Earth Search…";
+  try {
+    const [a,b] = await Promise.all([getScenes(lat,lon,before),getScenes(lat,lon,after)]);
+    if(request!==version) return;
+    const pairs = [];
+    for(const x of a.filter(usable)) for(const y of b.filter(usable)){
+      if(tile(x)===tile(y)) pairs.push({x,y,score:cloud(x)+cloud(y)});
+    }
+    pairs.sort((p,q)=>p.score-q.score);
+    el("status").textContent = a.length+" before and "+b.length+" after records returned (up to 50 each). "+
+      (pairs.length ? "Lowest combined scene cloud shown first." : "No shared tile with cloud data and all six bands. Try another month or point.");
+    if(!pairs.length) return;
+    el("pairs").replaceChildren();
+    pairs.forEach(({x,y},i)=>el("pairs").add(new Option(
+      x.properties.datetime.slice(0,10)+" → "+y.properties.datetime.slice(0,10)+" · "+tile(x),i)));
+    el("pairs").onchange = ()=>{
+      const {x,y} = pairs[el("pairs").value];
+      el("scenes").replaceChildren();
+      showScene("Before",x);showScene("After",y);
+      selected = {center:{lat,lon},side_km:5,bands,before:x,after:y};
+    };
+    el("pairs").onchange();
+    el("results").hidden=false;
+  }catch(error){
+    if(request===version) el("status").textContent="Search failed. "+error.message;
+  }finally{
+    if(request===version) el("find").disabled=false;
+  }
+};
+el("save").onclick=()=>{
+  if(!selected) return;
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(selected,null,2)],{type:"application/json"}));
+  link.download="pair.json"; link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+};
+</script>
+</body>
+</html>
